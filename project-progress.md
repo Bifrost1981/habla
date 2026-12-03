@@ -55,6 +55,7 @@ Konzept: [Habla 1.0 – Weiterentwicklungskonzept](https://claude.ai/artifact/YJ
 
 - Habla 0.3: 8 Einheiten, 32 Lektionen, 239 Vokabeln, 580 Übungen (davon 290 Abruf oder Sprechen; vor WP-05: 415 Übungen).
 - **WP-00 abgenommen** (Paketstand `a62573946152`, nach WP-15 am 2026-11-15 erneut freigegeben; Verlauf im Prüfprotokoll).
+- **WP-13 abgenommen** (2026-12-03, `be8e12bed08a`): `main` auf GitHub nur über Pull Request mit grüner „Startprüfung und Tests“ und „gate“; Proben und Umgehungen siehe „Geschützte Integration“.
 - **WP-02 abgenommen** (siehe Prüfprotokoll): Browser-Test im Projekt, 5 Szenarien, Mutationstest 5 von 5 erkannt.
 - **WP-07 begonnen** (2026-11-16): Machbarkeitsbericht und Entscheidung „lokal zuerst messen“. Messwerkzeug fertig auf Zweig `wp07-vorbereitung` (nicht in `main`). Es fehlen Modelldatei und Testaufnahmen vom Projektverantwortlichen.
 - **WP-10 abgenommen** (Paketstand `2ccfc64f07dc`, 2026-11-15): Vor- und Nachtest je Einheit (Hören, Abruf, Sprechen), Auswertung „Lernerfolg“ mit Verlauf. Folgeprüfung: WP-02 (`2ef3a0fa413d`), WP-17 (`140376db4578`), WP-04 (`a5c23e17caba`), WP-05 (`8c9ce05b7383`) neu abgenommen; WP-06 (`fbe364a7b504`) und WP-01 (`415660f112b9`) neu abgenommen und erneut freigegeben.
@@ -77,15 +78,15 @@ Konzept: [Habla 1.0 – Weiterentwicklungskonzept](https://claude.ai/artifact/YJ
 | Abschlussprüfung mit Nachweis (`finish`) | GEPRÜFT | Negativfälle: roter Test, geplanter Test, fehlende/leere Übergabe, offene Abhängigkeit → 1; fehlende Freigabe → 2 |
 | Bindung an geprüften Paketstand | GEPRÜFT | Datei im Paketbereich, eigenes Kriterium, eigene Testdefinition oder Node-Hauptversion geändert → veraltet; Datei außerhalb, anderes Paket, Python-Version oder Protokoll geändert → bleibt gültig |
 | Freigaben (`approve`) | GEPRÜFT (technisch) | an Zustand gebunden; Identität wird **nicht** geprüft, Eintrag mit beliebigem Namen möglich |
-| Git | EINGERICHTET | Arbeitskopie in der Cloud-Umgebung und dauerhafte Kopie im Mac-Ordner; kein entferntes Repository |
-| CI-Workflow `.github/workflows/gate.yml` | ENTWORFEN | Datei angelegt, läuft nirgends (kein GitHub-Repository) |
-| Geschützte Integration (Branch-Schutz) | BLOCKIERT | braucht Repository und ausdrückliche Zustimmung (WP-13) |
+| Git | EINGERICHTET | GitHub `Bifrost1981/habla` (öffentlich, seit 2026-11-27, Anfangscommit `f62485b` ohne frühere Geschichte) und Mac-Ordner (`origin` = GitHub, frühere Geschichte im Zweig `archiv/vor-github`); Arbeitskopie in der Cloud-Umgebung |
+| CI-Workflows `.github/workflows/pruefung.yml` („Startprüfung und Tests“) und `gate.yml` („gate“) | GEPRÜFT | laufen bei jedem Pull Request und jedem Push auf `main`; „Prüfung“ führt Startprüfung und alle Tests neu aus (Node 22). Erster Lauf grün (Run 45959971229); Fehlschlag erkannt (#2, Run zu `3815928`) |
+| Geschützte Integration (Ruleset `main-schutz`) | ERZWUNGEN (auf GitHub) | Direkter Push auf `main` abgelehnt (GH013), roter Pull Request #2 nicht mergebar (HTTP 405), grüner #1 gemergt (`5f32f20`). Grenzen siehe „Geschützte Integration: Geltungsbereich und Umgehungen“ |
 | Dauerhafter Speicherort | GEPRÜFT | Mac-Ordner mit Git-Verlauf; Wiederaufnahme in neuer Sitzung am 2026-11-15 nachgewiesen (WP-01). Grenze: GitHub auf Wunsch vorerst nicht, also keine Sicherung außer Haus |
 | Browser-Ende-zu-Ende-Test (`npm run e2e`) | GEPRÜFT | 11 Szenarien grün; Mutationstest: Kontrolllauf grün, 8 eingebaute Fehler (Paare, Ziehen, Speichern, Aufnahmen, Dunkelmodus, Lösung vorab sichtbar, Diktat stumm, Diktat falsch geprüft) jeweils erkannt. Läuft nur in der Cloud-Arbeitsumgebung (Chromium vorinstalliert); in der Mac-Umgebung der Desktop-App sperrt die Netzfreigabe den Chromium-Download (geprüft am 2026-11-15) |
 | Vor- und Nachtest (`npm run test:assessment`) | GEPRÜFT | Je Einheit 12 feste Aufgaben aus der Einheit; Bewertung mit bekannten Antworten (alles richtig, alles falsch, gemischt, ohne Mikrofon); Veränderung je Fertigkeit und Schnitt; Angebot je Einheit; Speichern und Reparatur. 7 Gegenproben erkannt |
 | Fehlerdiagnose (`npm run test:feedback`) | GEPRÜFT (technisch) | 37 Einzelfälle je Fehlertyp mit Markierung und Regeltext, Gegenfälle ohne Hinweis; Durchlauf über 264 Sätze und 71 falsche Lückenwörter: jeder typische Fehler bekommt den erwarteten Fehlertyp, jeder Hinweis ist ein Satz. Die fachliche Richtigkeit der Texte prüft kein Test, sondern die Freigabe |
 | Übungsmix (`npm run test:mix`) | GEPRÜFT | Jede der 32 Lektionen und die Wiederholung (1–12 Wörter) ≥ 50 % Abruf oder Sprechen; 5 Gegenproben erkannt (Auffüllen aus, Karteikarte als Abruf, Wiederholung nur Karteikarten, Ablenker im Satz, Handlektion ohne Diktat) |
-| ERZWUNGEN | keine Kontrolle | Alle Prüfungen sind lokal und umgehbar |
+| ERZWUNGEN | Ruleset auf GitHub | Nur der Weg nach GitHub-`main` ist erzwungen (Pull Request, beide Prüfungen grün, Zweig aktuell). Lokal (Mac, Cloud) bleiben alle Prüfungen umgehbar |
 
 ## Änderungen
 
@@ -128,6 +129,21 @@ Konzept: [Habla 1.0 – Weiterentwicklungskonzept](https://claude.ai/artifact/YJ
 - **Cloud-Kosten und Datenschutz** bei Vertonung, Aussprachebewertung und KI-Rollenspielen.
 - **Inhaltsqualität:** Erzeugte Lektionen sind formelhaft; sprachliche Korrektheit braucht menschliche Prüfung.
 
+## Geschützte Integration: Geltungsbereich und Umgehungen
+
+Stand 2026-11-27, ausgelesen über `GET /repos/Bifrost1981/habla/rulesets/28229749` (eingerichtet vom Projektverantwortlichen in den GitHub-Einstellungen; die Schnittstelle zum Einrichten ist für Claude-Sitzungen gesperrt).
+
+- **Regel:** Ruleset `main-schutz`, Status `active`, Ziel: Standardzweig (`~DEFAULT_BRANCH` = `main`).
+- **Erzwungen auf `main`:** Änderungen nur über Pull Request (0 Freigaben nötig, Merge, Squash oder Rebase); Pflichtprüfungen „Startprüfung und Tests“ und „gate“, beide an GitHub Actions gebunden (`integration_id 15368`, ein fremder Statusmelder kann sie nicht grün setzen); Zweig muss auf dem Stand von `main` sein (`strict`); Löschen und Force-Push gesperrt; Anlegen gesperrt.
+- **Umgehungsliste:** leer. `current_user_can_bypass: never` für den Zugang dieser Sitzung; auch Admins (Bifrost1981) können beim Mergen nichts überspringen.
+- **Nachgewiesen:** direkter Push abgelehnt (GH013 „Changes must be made through a pull request“); roter #2 abgelehnt (HTTP 405 „2 of 2 required status checks are failing“), geschlossen; grüner #1 gemergt. Force-Push und Löschen wurden nicht ausprobiert (CLAUDE.md: kein Force-Push), sondern aus der Regel gelesen (`non_fast_forward`, `deletion`).
+- **Verbleibende Umgehungen:**
+  1. Der Repository-Admin kann das Ruleset jederzeit in den Einstellungen abschalten, ändern oder löschen und danach direkt pushen. Das ist Absicht (Eigentümer), aber keine technische Sperre.
+  2. Ein Pull Request kann die Workflow-Dateien selbst ändern (`.github/workflows/*.yml`): Die Prüfung läuft mit der Fassung aus dem Pull Request. Ein Job mit gleichem Namen, der nichts prüft, würde grün. Gegenmittel: Pull Requests, die `.github/` ändern, vor dem Merge genau ansehen (die Startprüfung meldet dann auch WP-00 als veraltet, solange der Job sie noch ausführt). Eine Pflicht-Freigabe durch eine zweite Person gibt es bei einem Einzelprojekt nicht.
+  3. Lokal (Mac, Cloud) gibt es keinen Schutz; G2 (Nachweis von Hand fälschbar) bleibt lokal bestehen. Auf GitHub entschärft: Die CI führt alle Tests neu aus, statt Nachweisen zu vertrauen.
+  4. Andere Zweige als `main` sind ungeschützt (gewollt: Arbeitszweige).
+- **Öffentlich:** Jeder kann den Code lesen und Pull Requests aus einem Fork öffnen; mergen kann nur, wer Schreibrechte hat. Workflows aus Forks von Erstbeitragenden laufen bei GitHub erst nach Freigabe (Voreinstellung). Eine Lizenzdatei für Habla selbst fehlt (ohne Lizenz: alle Rechte vorbehalten) – Entscheidung offen.
+
 ## Bekannte Defekte
 
 Aus der Fehlersuche vom 2026-11-14 (Commit `7466aa9`). Alle Funde sind reproduziert. Details und Skripte: `docs/fehlersuche-2026-11-14/README.md`. Noch nichts davon ist behoben; die Korrekturen sind als Pakete vorgeschlagen (unten), aber noch nicht in die Featureliste eingetragen.
@@ -146,6 +162,7 @@ Aus der Fehlersuche vom 2026-11-14 (Commit `7466aa9`). Alle Funde sind reproduzi
 | B2 | niedrig | Fehlende Aufnahmedatei → Gerätestimme startet doppelt **Behoben durch WP-17** | `repro.spec.ts` B2 |
 | B3 | niedrig | Schnelles „Weiter“ → Lösung der alten Übung wird über der neuen gesprochen **Behoben durch WP-17** | `repro.spec.ts` B3 |
 | B4 | niedrig | Enter bei offenem „Lektion beenden?“ schaltet dahinter weiter **Behoben durch WP-17** | `repro.spec.ts` B4 |
+| D-B3 | mittel | (gefunden 2026-11-27 auf GitHub) Browser-Test B3 zeitabhängig: Klickzeit vor dem Klick gemessen, Playwright klickt erst nach der eingeblendeten Leiste; auf langsamen Rechnern rot, obwohl die App richtig ist (#1, Run 45961765998). Mit CPU-Drosselung 6: alt 6/8 rot. **Behoben in WP-13** (Klick in der Seite, Abstand < 300 ms verlangt, neue Gegenprobe) | `tests/e2e/habla.spec.ts` B3 |
 | F1 | niedrig (latent) | Akzente und Tilde werden bei Satzbau und Lücke ignoriert (`tú` = `tu`); kein Ablenker im Kurs kollidiert derzeit | `repro_logic.ts` F1/F2 |
 | F4 | niedrig | Ersatz- und Wiederholungsübungen ziehen Ablenker aus späteren Einheiten. **Behoben durch WP-20** (vorher 507 von 920 Ersatzübungen) | `repro_logic.ts` F4 |
 | F5, F6 | niedrig | **Behoben durch WP-20** (vorher 6 Satzübungen ohne Wortbezug; F6 schon leer). 5 Übungen ohne Vokabelbezug (nach WP-05: 7, weil Sätze ohne Lektionswort jetzt auch als Diktat oder Übersetzen-Sprechen vorkommen); `amigo` nie geübt (**behoben durch WP-05:** Diktat „Es mi amigo.“ in u1l3) | `repro_logic.ts` F5/F6 |
@@ -164,7 +181,7 @@ Behoben am 2026-11-14: projektweite statt paketbezogene Bindung der Nachweise (s
 
 ## Blocker
 
-- GitHub vorerst nicht gewünscht: WP-13 (geschützte Integration) bleibt blockiert; ohne entferntes Repository gibt es keine erzwungene Prüfung.
+- (erledigt 2026-11-27) GitHub eingerichtet, WP-13 nicht mehr blockiert.
 - Azure-Schlüssel für die Vertonung (WP-03).
 
 ## Wiederaufnahme in einer neuen Sitzung
@@ -179,20 +196,21 @@ Diese Sitzung garantiert keinen späteren Zugriff. Dauerhafte Kopie: `~/Document
 
 ## Übergabe
 
-- Paket: WP-13 Geschützte Integration (Branch-Schutz und Pflicht-CI) – in Arbeit
-- Kontrollstatus: Repository `Bifrost1981/habla` öffentlich, ein Anfangscommit `f62485b` (ohne Namen, Baum gleich `e1603ad`). Erster Lauf auf `main`: „Prüfung“ (Job „Startprüfung und Tests“) und „gate“ grün. Branch-Schutz NOCH NICHT eingerichtet: Die Schnittstelle dafür ist für diese Sitzung gesperrt („Write access to this GitHub API path is not permitted through this proxy“), der Projektverantwortliche richtet ihn in den GitHub-Einstellungen ein. Pull Request #1 (erlaubter Fall, Zweig `doku-geschuetzter-main`) und #2 (gesperrter Fall, Zweig `probe-roter-test`, absichtlich roter Test, nicht mergen) offen.
-- Defekt gefunden und behoben (D-B3): In #1 schlug der Browser-Test B3 auf GitHub fehl, obwohl nur die README geändert war. Ursache im Test: Die Klickzeit wurde vor dem Klick genommen, Playwright klickt aber erst nach der eingeblendeten Feedback-Leiste (220 ms); auf dem langsamen Rechner lag der Klick nach dem Vorlesen der Lösung (350 ms). Nachgestellt mit 6-fach gedrosselter CPU: alte Fassung 6 von 8 rot (gleiche Meldung), neue Fassung 8 von 8 grün. Neue Fassung klickt „Prüfen“ und „Weiter“ in der Seite, misst am echten Klick und verlangt < 300 ms Abstand (strenger: vorher konnte der Test ohne Aussage bestehen). Neue Gegenprobe „Lösung der alten Übung wird nach ‚Weiter‘ noch vorgelesen“ (Mutationstest 14 von 14).
-- Geänderte Dateien: `.github/workflows/pruefung.yml` (neu), `.gitignore` (`.DS_Store`), `evidence/approvals.json` (Freigebender nur als Rolle), `README.md` (Ablauf am geschützten `main`), `tests/e2e/habla.spec.ts` (B3), `scripts/e2e_mutation_check.py` (Gegenprobe B3), `project-progress.md`, Nachweise der Folgeprüfung
-- Testbefehle: `python3 scripts/project_gate.py start`; `npx playwright test -c tests/e2e/playwright.config.ts --grep B3 --repeat-each 15` (15 grün); dasselbe mit CPU-Drosselung 6 (neu 8/8 grün, alt 6/8 rot); `python3 -B scripts/e2e_mutation_check.py` (14 von 14 erkannt); auf GitHub die Workflows „Prüfung“ und „gate“
+- Paket: WP-13 Geschützte Integration (Branch-Schutz und Pflicht-CI)
+- Kontrollstatus: ERZWUNGEN auf GitHub. Repository `Bifrost1981/habla` öffentlich, Anfangscommit `f62485b` (ohne Namen). Ruleset `main-schutz` aktiv (eingerichtet vom Projektverantwortlichen, ausgelesen und geprüft). Proben: direkter Push abgelehnt (GH013), roter Pull Request #2 abgelehnt (HTTP 405) und geschlossen, grüner #1 gemergt (`main` = `5f32f20`). Geltungsbereich und Umgehungen: Abschnitt „Geschützte Integration: Geltungsbereich und Umgehungen“.
+- Defekt D-B3 gefunden und behoben: zeitabhängiger Browser-Test B3 (siehe „Bekannte Defekte“); Folgeprüfung WP-02, WP-17, WP-04, WP-05, WP-10, WP-18 abgenommen.
+- Geänderte Dateien: `.github/workflows/pruefung.yml` (neu), `.gitignore` (`.DS_Store`), `evidence/approvals.json` (Freigebender nur als Rolle), `README.md` (Ablauf am geschützten `main`), `tests/e2e/habla.spec.ts` (B3), `scripts/e2e_mutation_check.py` (Gegenprobe B3), `project-progress.md`, Nachweise
+- Testbefehle: `python3 scripts/project_gate.py start`; `python3 -B scripts/e2e_mutation_check.py` (14 von 14); auf GitHub „Prüfung“ und „gate“ bei jedem Pull Request; Proben per `git push` und `PUT /pulls/{n}/merge`
 - Ergebnisse und geprüfter Zustand: siehe „Prüfprotokoll“ und `evidence/`
-- Letzter Commit: siehe `git log --oneline -1` (Zweig `doku-geschuetzter-main`; `main` = `f62485b`)
-- Fehlende Freigaben: WP-13 „owner“; WP-07 „owner“ (erst nach der Messung)
-- Blocker: WP-13 wartet auf den Branch-Schutz (Einstellung durch den Projektverantwortlichen). WP-07 wartet auf `model_quantized.onnx` und 28 Testaufnahmen in `testdaten/`. WP-14 braucht echte Lernende. WP-12 hängt an WP-14
-- Maßgebliche Kopie: GitHub `Bifrost1981/habla` (`main`, nur über Pull Requests) und Mac-Ordner `~/Documents/_Projekte/2_Habla` (`main` = `f62485b`, `origin` = GitHub; frühere Geschichte im Zweig `archiv/vor-github`, dazu `wp07-vorbereitung`). Vor jeder Arbeit `git log -1` prüfen. Auf dem Mac einmal `npm install` (Pakete @fontsource aus WP-19).
+- Letzter Commit: siehe `git log --oneline -1` (Abschluss über Pull Request „WP-13 abgenommen“)
+- Fehlende Freigaben: WP-07 „owner“ (erst nach der Messung)
+- Blocker: WP-07 wartet auf `model_quantized.onnx` und 28 Testaufnahmen in `testdaten/`. WP-14 braucht echte Lernende. WP-12 hängt an WP-14
+- Maßgebliche Kopie: GitHub `Bifrost1981/habla`, Zweig `main` (nur über Pull Requests). Mac-Ordner `~/Documents/_Projekte/2_Habla` folgt GitHub (`git pull` auf `main`; frühere Geschichte im Zweig `archiv/vor-github`, dazu `wp07-vorbereitung`). Vor jeder Arbeit `git log -1` prüfen. Auf dem Mac einmal `npm install` (Pakete @fontsource aus WP-19).
+- Arbeitsweise ab jetzt: Jede Sitzung arbeitet in einem eigenen Zweig, schließt mit `finish` und Startprüfung ab und bringt das Ergebnis per Pull Request nach `main`; gemergt wird erst, wenn beide Prüfungen grün sind.
 - Aufnahmen: außerhalb von Git in `audio/es-ES` (Mac; Kopie `testdaten/audio-es-ES.tgz`, 1196 Dateien für 1197 Texte), nicht auf GitHub.
-- Offen: G2 wird durch die CI entschärft (Tests laufen neu), nicht behoben (lokal bleibt der Nachweis fälschbar). WP-02, WP-05 und WP-10 ohne eigenen Paketbereich.
-- Folgeprüfung (wegen B3-Test und Gegenprobe): WP-02, danach WP-17, WP-04, WP-05, dann WP-10, dann WP-18 – erledigt am 2026-11-27, alle abgenommen, `start` in Ordnung.
-- Nächster Schritt: Branch-Schutz prüfen (lesen geht), #1 mergen, #2 blockiert nachweisen und schließen, Umgehungen dokumentieren, Freigabe WP-13 erbitten, `finish --package WP-13`.
+- Offen: G2 lokal (auf GitHub durch die CI entschärft). Umgehung über geänderte Workflow-Dateien im Pull Request (siehe Abschnitt). Lizenz für Habla selbst nicht festgelegt. WP-02, WP-05 und WP-10 ohne eigenen Paketbereich.
+- Folgeprüfung: nach `finish` WP-13 (abgenommen 2026-12-03, `be8e12bed08a`) `start` in Ordnung, kein Paket unter „Neu prüfen“.
+- Nächster Schritt: Nächstes Paket wählen. Offen sind WP-07 (wartet auf Modell und Testaufnahmen), WP-14 (echte Lernende) und WP-12 (nach WP-14).
 
 ## Prüfprotokoll
 
@@ -415,6 +433,14 @@ WP-00 aktuell: Paketstand `a62573946152` (Paketbereich Prüfinfrastruktur; gebun
 | 2026-11-27 | `python3 -B scripts/e2e_mutation_check.py` | 0 | 14 von 14 Mutationen erkannt (neu: Lösung nach „Weiter“ noch vorgelesen) |
 | 2026-11-27 | `finish` WP-02, WP-17, WP-04, WP-05, WP-10, WP-18 (Folgeprüfung nach B3-Korrektur; ein erster Lauf wurde nach 10 min von der Sitzung abgebrochen, ohne Eintrag) | 0 × 6 | WP-02 `1bd8fc3bdb59`, WP-17 `351731367b12`, WP-04 `c1c6721103cf`, WP-05 `e8a1f98de9e3`, WP-10 `a5efee0b6ef1`, WP-18 `c5e6d53a93a0` |
 | 2026-11-27 | `python3 scripts/project_gate.py start` | 0 | in Ordnung |
+| 2026-11-27 | Ruleset `main-schutz` ausgelesen (`GET …/rulesets/28229749`, `GET …/rules/branches/main`) | – | aktiv; Regeln deletion, non_fast_forward, creation, pull_request (0 Freigaben), required_status_checks („Startprüfung und Tests“, „gate“, strict); Umgehungsliste leer |
+| 2026-11-27 | `git push origin HEAD:refs/heads/main` (leerer Probe-Commit `07716fe`, nicht übernommen) | 1 | abgelehnt: GH013, „Changes must be made through a pull request“, „2 of 2 required status checks are expected“ |
+| 2026-11-27 | Merge #2 (`PUT …/pulls/2/merge`, absichtlich roter Test) | 1 | abgelehnt: HTTP 405 „2 of 2 required status checks are failing“; #2 geschlossen, nicht gemergt |
+| 2026-11-27 | Merge #1 (`PUT …/pulls/1/merge`, beide Prüfungen grün: Runs 45969390504, 45969390544) | 0 | gemergt, `main` = `5f32f20` |
+| 2026-11-27 | GitHub: Push auf `main` nach Merge #1, Workflows „Prüfung“ (Run 45989370375) und „gate“ (Run 45989370519) | – | beide grün |
+| 2026-12-03 | Ruleset erneut ausgelesen, `main` unverändert `5f32f20` | – | aktiv, Umgehungsliste leer; dann `approve` WP-13 owner (erbeten: „Ja, eintragen“) |
+| 2026-12-03 | `finish` WP-13; `approve` WP-13 owner; `finish` WP-13 | 2; 0; 0 | Abgenommen, Nachweis `be8e12bed08a` (gate-selftest, logic, typecheck, build) |
+| 2026-12-03 | `python3 scripts/project_gate.py start` | 0 | in Ordnung, keine Neuprüfung |
 | 2026-11-19 | `bash scripts/vertonen.sh` auf dem Mac (Projektverantwortlicher) | 0 | 880 Rohaufnahmen, 56 MB, 19,3 min Sprache |
 | 2026-11-19 | Prüfung der Rohaufnahmen (Sprechpegel und Sprache je Silbe, bezogen auf die lauteste Stelle) | – | 870 in Ordnung, alle Sätze und Zweiwort-Texte; Einzelwörter im Mittel ~4 dB leiser als Sätze; 10 Einzelwörter auffällig: stumm „a.“, „Y.“; sehr leise (Spitze < −30 dBFS) „pequeño.“, „Como.“, „Escucho.“, „mucho.“, „Me.“, „qué.“, „día.“, „no.“ |
 | 2026-11-19 | Selbstprüfung von `pocket_render.py` gegen die echten Rohaufnahmen | – | genau dieselben 10 fallen durch |

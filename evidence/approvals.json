@@ -223,6 +223,14 @@
       "note": "Erneute Freigabe nach WP-13-Vorbereitung (.github/workflows/pruefung.yml neu; Prüfskript unverändert); auf ausdrücklichen Wunsch durch Claude eingetragen, 2026-11-25",
       "date": "2026-11-25T20:12:39+00:00",
       "package_hash": "66dc132afaee627948a33bf93e2268fde95ecac99e642823f660c2b00d23f8f2"
+    },
+    {
+      "package": "WP-13",
+      "role": "owner",
+      "by": "Projektverantwortlicher",
+      "note": "Ausdrücklich erbeten am 2026-12-03 („Ja, eintragen“) nach Probe: Push auf main abgelehnt, roter PR #2 blockiert, grüner PR #1 gemergt",
+      "date": "2026-12-03T07:26:28+00:00",
+      "package_hash": "be8e12bed08adaab69aa42a13969f8ddae76e7b8fdb11e2866e0b6239b2ff985"
     }
   ]
 }

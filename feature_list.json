@@ -384,8 +384,11 @@
       "approvals_required": [
         "owner"
       ],
-      "passes": false,
-      "evidence": []
+      "passes": true,
+      "evidence": [
+        "evidence/WP-13.json#be8e12bed08a"
+      ],
+      "was_accepted": true
     },
     {
       "id": "WP-03",
