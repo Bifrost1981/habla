@@ -1,0 +1,69 @@
+# Bereitstellung auf GitHub Pages (Freigabe des Projektverantwortlichen am 2026-12-09, für den Nutzertest WP-14).
+# Läuft nach jedem Merge auf main (dorthin kommt nur, was „Startprüfung und Tests“ und „gate“ bestanden hat)
+# und auf Knopfdruck. Baut die App mit den Aufnahmen aus audio/ und veröffentlicht dist/ unter
+# https://bifrost1981.github.io/habla/ (relative Pfade, Service Worker unter dem Unterpfad).
+name: Bereitstellung
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build für GitHub Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Abhängigkeiten
+        run: npm ci
+
+      - name: Startprüfung (nur ein geprüfter Stand wird veröffentlicht)
+        run: python3 scripts/project_gate.py start
+
+      - name: Build
+        run: npm run build
+
+      - name: Aufnahmen sind im Build
+        run: |
+          test -f dist/audio/es-ES/manifest.json
+          n=$(find dist/audio/es-ES -name '*.mp3' | wc -l)
+          echo "Aufnahmen im Build: $n"
+          test "$n" -gt 1000
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Veröffentlichen
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

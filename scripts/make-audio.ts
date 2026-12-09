@@ -1,5 +1,5 @@
 // Vertont alle spanischen Texte der App einmal mit einer natürlichen neuronalen Stimme.
-// Ergebnis: audio/<dialekt>/*.mp3 + manifest.json (außerhalb von Git und Prüfbereich; Vite stellt den
+// Ergebnis: audio/<dialekt>/*.mp3 + manifest.json (in Git seit 2026-12-09, außerhalb des Prüfbereichs; Vite stellt den
 // Ordner unter /audio/ bereit und kopiert ihn in den Build). Die App spielt diese Dateien statt der Gerätestimme.
 //
 //   npm run audio -- --dry-run                       Texte zählen, nichts senden

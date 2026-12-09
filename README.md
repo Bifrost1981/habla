@@ -80,9 +80,13 @@ Andere Stimme ausprobieren: `--voice es-ES-XimenaNeural` oder `--voice es-MX-Jor
 
 **Mit ElevenLabs (noch wärmer, kostenpflichtig):** `ELEVENLABS_API_KEY` und die gewünschte `ELEVENLABS_VOICE_ID` aus deiner Stimmenbibliothek in `.env` eintragen, dann `npm run audio -- --provider elevenlabs --dialect es-MX`. Eine Stimme mit spanischer Muttersprache wählen, sonst klingen einzelne Wörter mit Akzent.
 
-Die Aufnahmen liegen danach in `audio/<dialekt>/` (außerhalb von Git; Vite liefert den Ordner unter `/audio/` aus und kopiert ihn in den Build). In den Einstellungen erscheint die Stimme oben als „natürliche Stimme“. Neue Stellen, an denen die App vorliest, gehören in `src/lib/spokenTexts.ts`; `npm run test:audio -- --texts-only` bemerkt neue Vorlese-Orte im Code.
+Die Aufnahmen liegen danach in `audio/<dialekt>/` (seit 2026-12-09 in Git, damit die Bereitstellung sie mitliefert; außerhalb des Prüfbereichs; Vite liefert den Ordner unter `/audio/` aus und kopiert ihn in den Build). In den Einstellungen erscheint die Stimme oben als „Lola · Computerstimme“ (künstlich erzeugt, so verlangen es die Nutzungsbedingungen von Kyutai: keine Täuschung). Neue Stellen, an denen die App vorliest, gehören in `src/lib/spokenTexts.ts`; `npm run test:audio -- --texts-only` bemerkt neue Vorlese-Orte im Code.
 
 **Ohne Vertonung** nutzt Habla die beste Gerätestimme und spricht ruhig. Am natürlichsten sind dann Microsoft Edge („Elvira“, „Dalia“) oder auf Mac/iPhone eine geladene „Premium“-Stimme.
+
+## Bereitstellung (GitHub Pages)
+
+Nach jedem Merge auf `main` baut `.github/workflows/bereitstellung.yml` die App mit den Aufnahmen und veröffentlicht sie unter **https://bifrost1981.github.io/habla/** (Freigabe des Projektverantwortlichen am 2026-12-09, für den Nutzertest). Veröffentlicht wird nur, wenn die Startprüfung grün ist und mehr als 1000 Aufnahmen im Build liegen. Einmalig nötig: in den Repository-Einstellungen unter Pages als Quelle „GitHub Actions“ wählen. Die Seite ist öffentlich; Habla hat keinen Server, alle Lerndaten bleiben im Browser.
 
 ## Offline und Datenschutz
 

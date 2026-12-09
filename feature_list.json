@@ -172,7 +172,7 @@
       ],
       "passes": true,
       "evidence": [
-        "evidence/WP-00.json#ab24c51370ff"
+        "evidence/WP-00.json#e2244e80ee57"
       ],
       "was_accepted": true
     },
@@ -241,7 +241,7 @@
       "approvals_required": [],
       "passes": true,
       "evidence": [
-        "evidence/WP-02.json#f18b6294e09b"
+        "evidence/WP-02.json#843f919b01b9"
       ],
       "was_accepted": true
     },
@@ -394,7 +394,7 @@
       ],
       "passes": true,
       "evidence": [
-        "evidence/WP-13.json#8cc5a745d5bc"
+        "evidence/WP-13.json#985cbce75874"
       ],
       "was_accepted": true
     },
@@ -430,7 +430,7 @@
       ],
       "passes": true,
       "evidence": [
-        "evidence/WP-03.json#27fc3c3f82a9"
+        "evidence/WP-03.json#7f34ee362120"
       ],
       "scope": {
         "include": [
@@ -519,7 +519,7 @@
       "approvals_required": [],
       "passes": true,
       "evidence": [
-        "evidence/WP-05.json#8aef77d26c6d"
+        "evidence/WP-05.json#43970d5b0e82"
       ],
       "was_accepted": true
     },
@@ -628,7 +628,7 @@
       "approvals_required": [],
       "passes": true,
       "evidence": [
-        "evidence/WP-10.json#7b119e3a0d0f"
+        "evidence/WP-10.json#9e34a827b277"
       ],
       "was_accepted": true
     },
@@ -718,7 +718,7 @@
       "approvals_required": [],
       "passes": true,
       "evidence": [
-        "evidence/WP-19.json#5fe9a3cfff37"
+        "evidence/WP-19.json#94dc891788ca"
       ],
       "was_accepted": true
     },

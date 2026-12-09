@@ -1,9 +1,9 @@
 {
   "package_id": "WP-19",
-  "created": "2026-12-09T16:41:16+00:00",
+  "created": "2026-12-09T19:41:08+00:00",
   "result": "pass",
   "package_state": {
-    "package_hash": "5fe9a3cfff37f01d32069c0297f6d9e7927546c706a875cc13148565004d729c",
+    "package_hash": "94dc891788cae717c2c7c3a84c81f7d2b17bd77acce682ecc77d59af7eb6e574",
     "file_count": 12,
     "scope": [
       "index.html",
@@ -20,8 +20,8 @@
     ]
   },
   "state": {
-    "state_hash": "ca7651b1a19e742c4b65e9a465199f2eb1977564baa906c4a78cd8620ab17b1d",
-    "file_count": 92,
+    "state_hash": "aadb1efe57328761fc699d77889498050896dcc98aa810036d30c04d0776e1de",
+    "file_count": 93,
     "environment": {
       "node --version": "v22.23.4",
       "python3 --version": "Python 3.13.18"
@@ -29,7 +29,7 @@
     "environment_bound": {
       "node --version": "major 22"
     },
-    "git_head": "6d7f6030a7bc8bcab1d3ffd32cac9ca57fa68ab6",
+    "git_head": "0bbdc504397c0e31ee83d05e0e9e6b433c9e5c47",
     "git_dirty": true
   },
   "scope": {
@@ -61,8 +61,9 @@
     ]
   },
   "files": {
+    ".github/workflows/bereitstellung.yml": "00df199f5805749d58bdb2c4a30aa133c44343ee6aeb2dfc6cb06a25289690df",
     ".github/workflows/gate.yml": "8f2487e977a43184792b4bafdff70b5a5b556f76081c44cffa9d89f87a900cff",
-    ".github/workflows/pruefung.yml": "6a881607770b62ad88c04d6c00d2c07ffcbab49373206e6e1361cbe96c189634",
+    ".github/workflows/pruefung.yml": "2bd60dafb687c0a352c4e3f351c54ec33d0a9d7918cd9987a4cfdd4a5be8ddbe",
     "CLAUDE.md": "fa521596733c671850cc3bc7a389f27986b7770a740b0066d99eae41f7312525",
     "feature_list.json": "f7b293cdcb0147a275c8b6eaee8af98ec53951ec04aa4ea3fa95166423cdf43e",
     "index.html": "a97e367aa6f6c9e01b5fccb66dbda80f5c9f389c645d1ade086e78b83c9c02cf",
@@ -76,7 +77,7 @@
     "scripts/audio-signal.ts": "49008d0d27278b2058c62c706538c0d32dfccbc6d1842f03f88fc8534dd4a406",
     "scripts/e2e_mutation_check.py": "ae1fe20a1fa8376a9ab3bd9fde220cdbdce2e6b2206401c7789bdd5e392eeba0",
     "scripts/make-artifact.py": "38f9570586dda2b6f9650f997b2e1578485aea093a3d2f27a7fc7bb51b23c244",
-    "scripts/make-audio.ts": "9ac475dae239123995d6fd3c68ccbba3ca137208b8e8cb9497101cdf851915fe",
+    "scripts/make-audio.ts": "26595301ee329ab6b7940b9eb2de847e8a3232fcd63ba862e2604ee539f37732",
     "scripts/make-srs-reference.ts": "04485d695e6ccbd5f9cdc6c3356ff23ac8f2525a42704d4224b12a2c4f4ead31",
     "scripts/pocket_render.py": "3699104bcc19c304cf6c20ee61234da9a592cf77d55af455de7a23633a5a7ef2",
     "scripts/project_gate.py": "95b839c98af41937e907b3bbc8c9fb2e32e0a7f87a3dda16f015449d8bcd0fe1",
@@ -98,7 +99,7 @@
     "src/components/GoalRing.tsx": "948e58ee194434d4f7b052dc0107540fe9970d016be3a253a036b438c5e6533e",
     "src/components/MicButton.tsx": "740cc2724b439edca5435aacfdce565bda67aa91be30cbc0d5d255038257284c",
     "src/components/Speakable.tsx": "7256807c8afb86ddd0f70a333faebbfa321eea0ff7cdf1e24f7422b18608273c",
-    "src/components/VoicePicker.tsx": "e7c490b82cdd67c79fe93c5c41a980598e6531d1e4409b8aba865e3dabe46146",
+    "src/components/VoicePicker.tsx": "82318384154f4791c825fbe6d945d6b7cadc59ce8d163098b682d4d275c2183c",
     "src/components/icons.tsx": "22cf0990156de1b6ce0e2f69f89bd70d0f647093dcaed39c5f2ea6568e992883",
     "src/content/cando.ts": "ce37f2f26b69d020f19e0a97ac8842e3df9415394d6673c1d6c3d0cb0fea17c8",
     "src/content/course.json": "4c7739448c94abf73cff0738fdd167911f277b2724befcc4b0b218d4b2608db5",
@@ -152,47 +153,47 @@
     "tests/gate/test_project_gate.py": "746bbece4d3ec93b39a3cd8d6abaee5f065ba98170d852babfc82b43e7a27c86",
     "tests/srs/reference.json": "cd9fac83806da4a5d809623a55f7305ebbb9fb602f7a2c7399508f82ffa9d072",
     "tsconfig.json": "86f3cb14826ff520a8088a808922614d05b78031a5124bf1e5f55e9a83d737a5",
-    "vite.config.ts": "03c5dcae8b71721e1938cf6fcb6cd30ba5a05cd99ce12f1e513bf09d7d3d712f"
+    "vite.config.ts": "927d755e3d70f589449f191a270534e0138fcf0e0e5bfde96b1e9140181c4366"
   },
   "commands": [
     {
       "name": "delivery",
       "cmd": "npx playwright test -c tests/delivery/playwright.config.ts",
       "returncode": 0,
-      "started": "2026-12-09T16:37:58+00:00",
-      "duration_s": 15.03,
-      "output_tail": "\nRunning 4 tests using 1 worker\n\n  ✓  1 [chromium] › tests/delivery/delivery.spec.ts:40:1 › Unterpfad: App lädt unter /habla/ ohne Fehler und ohne fremde Server; Schriften aus der App (374ms)\n  ✓  2 [chromium] › tests/delivery/delivery.spec.ts:70:1 › Offline nach dem ersten Besuch: App startet und der Lernpfad ist bedienbar (632ms)\n  ✓  3 [chromium] › tests/delivery/delivery.spec.ts:89:1 › Aufnahmen: einmal gehört, spielen sie offline; Teilanfragen (Range) kommen aus dem Speicher (1.6s)\n  ✓  4 [chromium] › tests/delivery/delivery.spec.ts:117:1 › Einstellungen: alle Aufnahmen offline speichern; Datenschutz-Hinweis zur Spracherkennung (8.1s)\n\n  4 passed (14.3s)\n"
+      "started": "2026-12-09T19:37:47+00:00",
+      "duration_s": 16.71,
+      "output_tail": "\nRunning 4 tests using 1 worker\n\n  ✓  1 [chromium] › tests/delivery/delivery.spec.ts:40:1 › Unterpfad: App lädt unter /habla/ ohne Fehler und ohne fremde Server; Schriften aus der App (414ms)\n  ✓  2 [chromium] › tests/delivery/delivery.spec.ts:70:1 › Offline nach dem ersten Besuch: App startet und der Lernpfad ist bedienbar (712ms)\n  ✓  3 [chromium] › tests/delivery/delivery.spec.ts:89:1 › Aufnahmen: einmal gehört, spielen sie offline; Teilanfragen (Range) kommen aus dem Speicher (1.8s)\n  ✓  4 [chromium] › tests/delivery/delivery.spec.ts:117:1 › Einstellungen: alle Aufnahmen offline speichern; Datenschutz-Hinweis zur Spracherkennung (9.2s)\n\n  4 passed (15.8s)\n"
     },
     {
       "name": "e2e",
       "cmd": "npm run e2e",
       "returncode": 0,
-      "started": "2026-12-09T16:38:13+00:00",
-      "duration_s": 172.42,
-      "output_tail": "[chromium] › tests/e2e/habla.spec.ts:399:1 › Fortschritt aus Version 0.3 (Leitner) wird übernommen und mit FSRS weitergeplant (5.8s)\n  ✓  11 [chromium] › tests/e2e/habla.spec.ts:483:1 › Hör-Diktat und Übersetzen-Sprechen: Abruf ohne Vorlage, nur mit Klicks und Mikrofon (19.8s)\n  ✓  12 [chromium] › tests/e2e/habla.spec.ts:600:1 › Regelhinweis bei falscher Antwort: Wortstellung, ser/estar, fehlendes Wort, Wort zu viel (3.6s)\n  ✓  13 [chromium] › tests/e2e/habla.spec.ts:673:1 › Lernerfolg: Vortest und Nachtest einer Einheit, Auswertung je Fertigkeit (10.8s)\n  ✓  14 [chromium] › tests/e2e/habla.spec.ts:800:1 › Onboarding bietet den Vortest von Einheit 1 an; danach startet die erste Lektion (26.9s)\n  ✓  15 [chromium] › tests/e2e/habla.spec.ts:832:1 › Vortest im Onboarding übersprungen: Lernpfad bietet ihn an, bis Einheit 1 begonnen ist (579ms)\n  ✓  16 [chromium] › tests/e2e/habla.spec.ts:865:1 › Hörgeschichte: nach der Einheit offen, ganz anhören, mitlesen, Fragen beantworten, bestes Ergebnis bleibt (17.1s)\n  ✓  17 [chromium] › tests/e2e/habla.spec.ts:946:1 › Rollenspiel: Gespräch per Mikrofon mit Hörhilfe und Musterantwort, ohne Mikrofon per Auswahl, bestes Ergebnis bleibt (7.6s)\n  ✓  18 [chromium] › tests/e2e/habla.spec.ts:1062:1 › Kann-Beschreibungen je Einheit im Lernpfad; nach der Einheit „Das kannst du jetzt“ (481ms)\n  ✓  19 [chromium] › tests/e2e/habla.spec.ts:1082:1 › Nutzertest: Ergebnisse mit Teilnahmecode herunterladen, ohne Stimme und Namen (469ms)\n\n  19 passed (2.9m)\n"
+      "started": "2026-12-09T19:38:04+00:00",
+      "duration_s": 173.65,
+      "output_tail": "[chromium] › tests/e2e/habla.spec.ts:399:1 › Fortschritt aus Version 0.3 (Leitner) wird übernommen und mit FSRS weitergeplant (5.8s)\n  ✓  11 [chromium] › tests/e2e/habla.spec.ts:483:1 › Hör-Diktat und Übersetzen-Sprechen: Abruf ohne Vorlage, nur mit Klicks und Mikrofon (19.8s)\n  ✓  12 [chromium] › tests/e2e/habla.spec.ts:600:1 › Regelhinweis bei falscher Antwort: Wortstellung, ser/estar, fehlendes Wort, Wort zu viel (3.8s)\n  ✓  13 [chromium] › tests/e2e/habla.spec.ts:673:1 › Lernerfolg: Vortest und Nachtest einer Einheit, Auswertung je Fertigkeit (11.0s)\n  ✓  14 [chromium] › tests/e2e/habla.spec.ts:800:1 › Onboarding bietet den Vortest von Einheit 1 an; danach startet die erste Lektion (29.6s)\n  ✓  15 [chromium] › tests/e2e/habla.spec.ts:832:1 › Vortest im Onboarding übersprungen: Lernpfad bietet ihn an, bis Einheit 1 begonnen ist (529ms)\n  ✓  16 [chromium] › tests/e2e/habla.spec.ts:865:1 › Hörgeschichte: nach der Einheit offen, ganz anhören, mitlesen, Fragen beantworten, bestes Ergebnis bleibt (17.0s)\n  ✓  17 [chromium] › tests/e2e/habla.spec.ts:946:1 › Rollenspiel: Gespräch per Mikrofon mit Hörhilfe und Musterantwort, ohne Mikrofon per Auswahl, bestes Ergebnis bleibt (7.7s)\n  ✓  18 [chromium] › tests/e2e/habla.spec.ts:1062:1 › Kann-Beschreibungen je Einheit im Lernpfad; nach der Einheit „Das kannst du jetzt“ (440ms)\n  ✓  19 [chromium] › tests/e2e/habla.spec.ts:1082:1 › Nutzertest: Ergebnisse mit Teilnahmecode herunterladen, ohne Stimme und Namen (484ms)\n\n  19 passed (2.9m)\n"
     },
     {
       "name": "build",
       "cmd": "npm run build",
       "returncode": 0,
-      "started": "2026-12-09T16:41:05+00:00",
-      "duration_s": 5.73,
-      "output_tail": "\n> habla@0.3.0 build\n> tsc --noEmit && vite build\n\nvite v5.4.10 building for production...\ntransforming...\n✓ 82 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                    0.74 kB │ gzip:   0.40 kB\ndist/assets/figtree-latin-700-normal-th6qEP7c.woff2               11.38 kB\ndist/assets/figtree-latin-400-normal-g7Dtegnw.woff2               11.38 kB\ndist/assets/figtree-latin-500-normal-BWnGEVsr.woff2               11.43 kB\ndist/assets/figtree-latin-600-normal-Cv_xCTDl.woff2               11.54 kB\ndist/assets/figtree-latin-400-normal-BD4aNku5.woff                15.04 kB\ndist/assets/figtree-latin-500-normal-B_yy1phn.woff                15.04 kB\ndist/assets/figtree-latin-700-normal-BCCt2T1q.woff                15.16 kB\ndist/assets/figtree-latin-600-normal-BM_oTo4n.woff                15.21 kB\ndist/assets/bricolage-grotesque-latin-800-normal-J50vIsBe.woff2   21.84 kB\ndist/assets/bricolage-grotesque-latin-600-normal-nxTgbNFE.woff2   22.46 kB\ndist/assets/bricolage-grotesque-latin-800-normal-Br4b-5gk.woff    26.44 kB\ndist/assets/bricolage-grotesque-latin-600-normal-Bw0J83-2.woff    27.26 kB\ndist/assets/index-b9ek0-av.css                                    31.91 kB │ gzip:   6.92 kB\ndist/assets/index-C0zwHTyJ.js                                    339.39 kB │ gzip: 109.10 kB\n✓ built in 1.65s\n"
+      "started": "2026-12-09T19:40:57+00:00",
+      "duration_s": 6.08,
+      "output_tail": "\n> habla@0.3.0 build\n> tsc --noEmit && vite build\n\nvite v5.4.10 building for production...\ntransforming...\n✓ 82 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                    0.74 kB │ gzip:   0.41 kB\ndist/assets/figtree-latin-700-normal-th6qEP7c.woff2               11.38 kB\ndist/assets/figtree-latin-400-normal-g7Dtegnw.woff2               11.38 kB\ndist/assets/figtree-latin-500-normal-BWnGEVsr.woff2               11.43 kB\ndist/assets/figtree-latin-600-normal-Cv_xCTDl.woff2               11.54 kB\ndist/assets/figtree-latin-400-normal-BD4aNku5.woff                15.04 kB\ndist/assets/figtree-latin-500-normal-B_yy1phn.woff                15.04 kB\ndist/assets/figtree-latin-700-normal-BCCt2T1q.woff                15.16 kB\ndist/assets/figtree-latin-600-normal-BM_oTo4n.woff                15.21 kB\ndist/assets/bricolage-grotesque-latin-800-normal-J50vIsBe.woff2   21.84 kB\ndist/assets/bricolage-grotesque-latin-600-normal-nxTgbNFE.woff2   22.46 kB\ndist/assets/bricolage-grotesque-latin-800-normal-Br4b-5gk.woff    26.44 kB\ndist/assets/bricolage-grotesque-latin-600-normal-Bw0J83-2.woff    27.26 kB\ndist/assets/index-b9ek0-av.css                                    31.91 kB │ gzip:   6.92 kB\ndist/assets/index-BCIMJj5C.js                                    339.43 kB │ gzip: 109.14 kB\n✓ built in 1.76s\n"
     },
     {
       "name": "typecheck",
       "cmd": "npx tsc --noEmit",
       "returncode": 0,
-      "started": "2026-12-09T16:41:11+00:00",
-      "duration_s": 4.22,
+      "started": "2026-12-09T19:41:03+00:00",
+      "duration_s": 4.14,
       "output_tail": ""
     },
     {
       "name": "logic",
       "cmd": "npm test",
       "returncode": 0,
-      "started": "2026-12-09T16:41:15+00:00",
-      "duration_s": 0.32,
+      "started": "2026-12-09T19:41:07+00:00",
+      "duration_s": 0.33,
       "output_tail": "\n> habla@0.3.0 test\n> node --experimental-strip-types --no-warnings scripts/test-logic.ts\n\nOK – 287 Vokabeln, 708 Übungen in 40 Lektionen und 8 Einheiten, alle Tests bestanden.\n"
     }
   ],
