@@ -56,6 +56,7 @@ jobs:
           npm run test:mix
           npm run test:feedback
           npm run test:assessment
+          npm run test:studie
           npm run test:srs
           npm run test:stories
           node --experimental-strip-types --no-warnings scripts/test-roleplay.ts

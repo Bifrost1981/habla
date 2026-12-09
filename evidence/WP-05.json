@@ -1,17 +1,17 @@
 {
   "package_id": "WP-05",
-  "created": "2026-11-27T08:48:29+00:00",
+  "created": "2026-12-09T16:32:03+00:00",
   "result": "pass",
   "package_state": {
-    "package_hash": "e8a1f98de9e3d32047aacb0f3989cb5c77a5c61d9807d917eaf04ba8c41b2873",
-    "file_count": 88,
+    "package_hash": "8aef77d26c6dff1787e066bfbf2bc590a065f93d23f296afcf84cb49a4dd9437",
+    "file_count": 91,
     "scope": [
       "*"
     ]
   },
   "state": {
-    "state_hash": "a433986a63add91d4b66777ad99070ac8d927d67eb3ee13cc85349e620b833db",
-    "file_count": 89,
+    "state_hash": "ca7651b1a19e742c4b65e9a465199f2eb1977564baa906c4a78cd8620ab17b1d",
+    "file_count": 92,
     "environment": {
       "node --version": "v22.23.4",
       "python3 --version": "Python 3.13.18"
@@ -19,7 +19,7 @@
     "environment_bound": {
       "node --version": "major 22"
     },
-    "git_head": "c25ca21e59d64bb8fce6df62bb7e28ed344a0cef",
+    "git_head": "6d7f6030a7bc8bcab1d3ffd32cac9ca57fa68ab6",
     "git_dirty": true
   },
   "scope": {
@@ -52,25 +52,26 @@
   },
   "files": {
     ".github/workflows/gate.yml": "8f2487e977a43184792b4bafdff70b5a5b556f76081c44cffa9d89f87a900cff",
-    ".github/workflows/pruefung.yml": "f7baaa8cd746b32b567a19287d65a741029acaa423e5959bf8c4dad63f2358b2",
+    ".github/workflows/pruefung.yml": "6a881607770b62ad88c04d6c00d2c07ffcbab49373206e6e1361cbe96c189634",
     "CLAUDE.md": "fa521596733c671850cc3bc7a389f27986b7770a740b0066d99eae41f7312525",
-    "feature_list.json": "c71f9bf7c9acd53c00f3f49ba9df68fb6aa69e84c122e6178f3709dfe903e6e2",
+    "feature_list.json": "f7b293cdcb0147a275c8b6eaee8af98ec53951ec04aa4ea3fa95166423cdf43e",
     "index.html": "a97e367aa6f6c9e01b5fccb66dbda80f5c9f389c645d1ade086e78b83c9c02cf",
     "init.sh": "5a6d51f65acd82d7ef2d828ce6508f0ad656fc52d29ff2a157c487c720ea235d",
     "package-lock.json": "4287f119c1429aa7580c64fa5c102c649611f0a4478aea063b2ab53be4241299",
-    "package.json": "daf9b9a3ead36cf4931013916b64471ab59a8382d8fbd6e047aac6973dc6af47",
+    "package.json": "9970ef3199f87fec2772ea53959e6a76c094739060ef53b1be8a9a02f7781e2d",
     "public/THIRD-PARTY-LICENSES.txt": "e7f9a4320505b9a5d07698589c52c9dd338ee320b162252612e6757829ad2092",
     "public/icon.svg": "a14e5fdb3a727db87ac2c15230118ba094cd85071ea161999277c996c44254d7",
     "public/manifest.webmanifest": "a3ea74782f67b778944458b4416279c0fda221caba77d864342f16de090fb9a3",
     "public/sw.js": "197d716bf6b6b6e61e7bef2ef4a4fc5aea9faab0c1638c7a079987f883190a1e",
     "scripts/audio-signal.ts": "49008d0d27278b2058c62c706538c0d32dfccbc6d1842f03f88fc8534dd4a406",
-    "scripts/e2e_mutation_check.py": "28af97b5cc25856db716d628932fa437aaa13ed0e521a4c618f0319657bedec2",
+    "scripts/e2e_mutation_check.py": "ae1fe20a1fa8376a9ab3bd9fde220cdbdce2e6b2206401c7789bdd5e392eeba0",
     "scripts/make-artifact.py": "38f9570586dda2b6f9650f997b2e1578485aea093a3d2f27a7fc7bb51b23c244",
     "scripts/make-audio.ts": "9ac475dae239123995d6fd3c68ccbba3ca137208b8e8cb9497101cdf851915fe",
     "scripts/make-srs-reference.ts": "04485d695e6ccbd5f9cdc6c3356ff23ac8f2525a42704d4224b12a2c4f4ead31",
     "scripts/pocket_render.py": "3699104bcc19c304cf6c20ee61234da9a592cf77d55af455de7a23633a5a7ef2",
     "scripts/project_gate.py": "95b839c98af41937e907b3bbc8c9fb2e32e0a7f87a3dda16f015449d8bcd0fe1",
     "scripts/srs_reference_py.py": "7403cdc2ec3c6badebecea6a0fd021c2fb6ad7c095cfa40b10abe4d95ddc63e4",
+    "scripts/studie-auswertung.ts": "c1f1db99eaaf4bf01230b2815c82fad5d2144e82a591621d66ea2c9e2bb1489a",
     "scripts/test-assessment.ts": "8b523bbd7ad5fa69c9fc51616e4f2f35363a774ca907bb2979c53030689812e2",
     "scripts/test-audio.ts": "294f33391abcd3f5c429032ef20c240721e778ee65f260f9a5797087d78efdef",
     "scripts/test-feedback.ts": "a4f42b9ccf1aeb0e348c04a159e2af2fbb76c0393ff1151949a6386442b9eb0f",
@@ -81,6 +82,7 @@
     "scripts/test-roleplay.ts": "ac147bd2f681e1c2d633a441c4be02104f126ea02e8af23fdcadddd04c0dd847",
     "scripts/test-srs.ts": "b98740ba0f0b446ff1971d8f8fd754bcb5e66ba3eae53189e88405b4bae6ce56",
     "scripts/test-stories.ts": "b18ae1843854c8b09c6b9af687ecd7fbeaacc8ac060853943438db708aeb9653",
+    "scripts/test-studie.ts": "13dd72caf4e948e24fb63c0f5bca8abb2773a49f5e17aac1a75a90ac916752c0",
     "scripts/vertonen.sh": "71c5b218d048fa50cbefd197d349a955e9630754670e355400a905e02748aa2f",
     "src/App.tsx": "5118946ef8d2b10f7e602a3552db6d77d6ffae03b434443771d095ae24a8a6e5",
     "src/components/GoalRing.tsx": "948e58ee194434d4f7b052dc0107540fe9970d016be3a253a036b438c5e6533e",
@@ -117,6 +119,7 @@
     "src/lib/srs.ts": "bc63fcface0e4e171b3ef142551c17fdd064c535f70fad1f8c60fb05dab0165c",
     "src/lib/storage.ts": "12ea7dd527be38487841d21e8ec31936aaad2b83b4050a9ea17016f1e5569d2c",
     "src/lib/stories.ts": "ef8b5069e33fde3e20a357ae060ff8766215a5f85bf45e86f44727b1aabfe7ff",
+    "src/lib/study.ts": "ad2ad244b27130e6b45315d3d3a36f4c738a7f1ff4853da2c9d117e87c6a7bc0",
     "src/lib/text.ts": "ad6ffe4de11d216edaf249c31d424a61e048709819b050f4f704e81c771c33ee",
     "src/main.tsx": "faa8f5992789cad12a40679d41f63a21871ea76701d8aae9008da2e1550428be",
     "src/screens/AssessmentScreen.tsx": "26df6259a311913ecc2f86a0428e43b85b343be466523811c3992e6de8e36b53",
@@ -126,15 +129,15 @@
     "src/screens/PathScreen.tsx": "1d01917653643ee0685d37f245c150fe9c7aec713a21b8a9bcf3a9b885d7bf16",
     "src/screens/ResultScreen.tsx": "1bd72bb3b9809a0bee5307fe6b35df956a68d2cd81ded13e346542065320cce1",
     "src/screens/RoleplayScreen.tsx": "2487af5b486f07ebe1bb06b795657c0065a87ee4d763d5e27ee25eac75f8dc46",
-    "src/screens/SettingsScreen.tsx": "99fd9c1de458ab4e39195874537b2bcb0de3c084e822508f661c40da2a2f1e6b",
+    "src/screens/SettingsScreen.tsx": "34eddb12f481f716a4b08cd2c93066a922aaf561a39c314f408dad657dfa7db8",
     "src/screens/StoryScreen.tsx": "3ee59dba78947c00e408b0d0eef1126962ba1552e91af7166ca35141c57aa8a4",
-    "src/styles.css": "08f2863ad3f6ab4386d0967343b99ba11957aac9a7d949986d695e070745564a",
+    "src/styles.css": "4fd281ad46fea880519e20eeed271c3011ad0bc12f8e572937bcaf4bf5bd4e46",
     "src/types.ts": "64fe4737e2c13ff13d4df43aaeafc324cf85c194b39241e3c6fc3968e4f94717",
     "src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
     "tests/delivery/delivery.spec.ts": "0c297449daf13440f188cae7c83c5a6aa84ec31cb7ae8700164fbac5e8fafb20",
     "tests/delivery/playwright.config.ts": "08d88219c2af91c81d14387c8737ab919fa3ff00b3145e6b1ede9e354fb98109",
     "tests/delivery/serve.ts": "2ae90a73ae0baa7638ba73d14a6b28149cac289ad199ab2a5b3c79911c77a8d1",
-    "tests/e2e/habla.spec.ts": "512a76c49159a195a8579c626b2bb8345b5273d9a639b9280c146e1133a548b0",
+    "tests/e2e/habla.spec.ts": "fc3ab9a5732c6661c25be99ad01d45aa87e1955d994564502447b8de967b6f6b",
     "tests/e2e/playwright.config.ts": "db46fedeaef1ae8ce903bd7732610ea05916a5dd30fee56ce0b1f4f4f25d18aa",
     "tests/gate/test_project_gate.py": "746bbece4d3ec93b39a3cd8d6abaee5f065ba98170d852babfc82b43e7a27c86",
     "tests/srs/reference.json": "cd9fac83806da4a5d809623a55f7305ebbb9fb602f7a2c7399508f82ffa9d072",
@@ -146,25 +149,25 @@
       "name": "exercise-mix",
       "cmd": "npm run test:mix",
       "returncode": 0,
-      "started": "2026-11-27T08:45:34+00:00",
-      "duration_s": 0.25,
+      "started": "2026-12-09T16:29:06+00:00",
+      "duration_s": 0.33,
       "output_tail": "\n> habla@0.3.0 test:mix\n> node --experimental-strip-types --no-warnings scripts/test-mix.ts\n\nOK – 40 Lektionen, jede mit mindestens 50 % Abruf oder Sprechen (niedrigster Anteil 50.0 % in u1l1; gesamt 354 von 708 Übungen). Typen: build 45, card 140, dictation 125, gap 42, match 40, pick 132, say 144, speak 40.\n"
     },
     {
       "name": "logic",
       "cmd": "npm test",
       "returncode": 0,
-      "started": "2026-11-27T08:45:35+00:00",
-      "duration_s": 0.28,
+      "started": "2026-12-09T16:29:06+00:00",
+      "duration_s": 0.36,
       "output_tail": "\n> habla@0.3.0 test\n> node --experimental-strip-types --no-warnings scripts/test-logic.ts\n\nOK – 287 Vokabeln, 708 Übungen in 40 Lektionen und 8 Einheiten, alle Tests bestanden.\n"
     },
     {
       "name": "e2e",
       "cmd": "npm run e2e",
       "returncode": 0,
-      "started": "2026-11-27T08:45:35+00:00",
-      "duration_s": 174.17,
-      "output_tail": "en (2.6s)\n  ✓   9 [chromium] › tests/e2e/habla.spec.ts:372:1 › B4 Dialog „Lektion beenden?“ sperrt Tasten der Übung dahinter (2.1s)\n  ✓  10 [chromium] › tests/e2e/habla.spec.ts:399:1 › Fortschritt aus Version 0.3 (Leitner) wird übernommen und mit FSRS weitergeplant (5.8s)\n  ✓  11 [chromium] › tests/e2e/habla.spec.ts:483:1 › Hör-Diktat und Übersetzen-Sprechen: Abruf ohne Vorlage, nur mit Klicks und Mikrofon (19.8s)\n  ✓  12 [chromium] › tests/e2e/habla.spec.ts:600:1 › Regelhinweis bei falscher Antwort: Wortstellung, ser/estar, fehlendes Wort, Wort zu viel (3.8s)\n  ✓  13 [chromium] › tests/e2e/habla.spec.ts:673:1 › Lernerfolg: Vortest und Nachtest einer Einheit, Auswertung je Fertigkeit (11.1s)\n  ✓  14 [chromium] › tests/e2e/habla.spec.ts:800:1 › Onboarding bietet den Vortest von Einheit 1 an; danach startet die erste Lektion (31.0s)\n  ✓  15 [chromium] › tests/e2e/habla.spec.ts:832:1 › Vortest im Onboarding übersprungen: Lernpfad bietet ihn an, bis Einheit 1 begonnen ist (614ms)\n  ✓  16 [chromium] › tests/e2e/habla.spec.ts:865:1 › Hörgeschichte: nach der Einheit offen, ganz anhören, mitlesen, Fragen beantworten, bestes Ergebnis bleibt (17.2s)\n  ✓  17 [chromium] › tests/e2e/habla.spec.ts:946:1 › Rollenspiel: Gespräch per Mikrofon mit Hörhilfe und Musterantwort, ohne Mikrofon per Auswahl, bestes Ergebnis bleibt (7.9s)\n  ✓  18 [chromium] › tests/e2e/habla.spec.ts:1062:1 › Kann-Beschreibungen je Einheit im Lernpfad; nach der Einheit „Das kannst du jetzt“ (406ms)\n\n  18 passed (2.9m)\n"
+      "started": "2026-12-09T16:29:06+00:00",
+      "duration_s": 176.26,
+      "output_tail": "[chromium] › tests/e2e/habla.spec.ts:399:1 › Fortschritt aus Version 0.3 (Leitner) wird übernommen und mit FSRS weitergeplant (5.6s)\n  ✓  11 [chromium] › tests/e2e/habla.spec.ts:483:1 › Hör-Diktat und Übersetzen-Sprechen: Abruf ohne Vorlage, nur mit Klicks und Mikrofon (22.6s)\n  ✓  12 [chromium] › tests/e2e/habla.spec.ts:600:1 › Regelhinweis bei falscher Antwort: Wortstellung, ser/estar, fehlendes Wort, Wort zu viel (3.9s)\n  ✓  13 [chromium] › tests/e2e/habla.spec.ts:673:1 › Lernerfolg: Vortest und Nachtest einer Einheit, Auswertung je Fertigkeit (11.0s)\n  ✓  14 [chromium] › tests/e2e/habla.spec.ts:800:1 › Onboarding bietet den Vortest von Einheit 1 an; danach startet die erste Lektion (28.8s)\n  ✓  15 [chromium] › tests/e2e/habla.spec.ts:832:1 › Vortest im Onboarding übersprungen: Lernpfad bietet ihn an, bis Einheit 1 begonnen ist (545ms)\n  ✓  16 [chromium] › tests/e2e/habla.spec.ts:865:1 › Hörgeschichte: nach der Einheit offen, ganz anhören, mitlesen, Fragen beantworten, bestes Ergebnis bleibt (16.9s)\n  ✓  17 [chromium] › tests/e2e/habla.spec.ts:946:1 › Rollenspiel: Gespräch per Mikrofon mit Hörhilfe und Musterantwort, ohne Mikrofon per Auswahl, bestes Ergebnis bleibt (7.6s)\n  ✓  18 [chromium] › tests/e2e/habla.spec.ts:1062:1 › Kann-Beschreibungen je Einheit im Lernpfad; nach der Einheit „Das kannst du jetzt“ (383ms)\n  ✓  19 [chromium] › tests/e2e/habla.spec.ts:1082:1 › Nutzertest: Ergebnisse mit Teilnahmecode herunterladen, ohne Stimme und Namen (407ms)\n\n  19 passed (2.9m)\n"
     }
   ],
   "problems": [],

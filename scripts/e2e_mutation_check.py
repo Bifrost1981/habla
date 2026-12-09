@@ -42,6 +42,8 @@ MUTATIONS = [
      "if (ei >= 0 && SER.indexOf(g) >= 0) {", "if (ei >= 0 && SER.indexOf(g) >= 99) {", "Regelhinweis"),
     ("Lösung der alten Übung wird nach „Weiter“ noch vorgelesen", "src/screens/LessonScreen.tsx",
      "    window.clearTimeout(solutionTimer.current);\n    stopSpeaking();\n    setResult(null);", "    stopSpeaking();\n    setResult(null);", "B3"),
+    ("Nutzertest-Ausgabe enthält alle Einstellungen (auch die Stimme)", "src/lib/study.ts",
+     "    dialect: p.settings.dialect,\n", "    ...p.settings,\n    dialect: p.settings.dialect,\n", "Nutzertest"),
     ("Testergebnis wird nicht gespeichert", "src/App.tsx",
      "assessments: addRecord(p.assessments, rec),", "assessments: p.assessments,", "Lernerfolg"),
     ("Veränderung mit falschem Vorzeichen", "src/lib/assessment.ts",
@@ -70,7 +72,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="habla-mut-") as tmp:
         work = Path(tmp) / "habla"
         copy_project(work)
-        r = run(work, "erste Lektion|vertonte Aufnahme|Dunkelmodus|Hör-Diktat|Regelhinweis|Lernerfolg")
+        r = run(work, "erste Lektion|vertonte Aufnahme|Dunkelmodus|Hör-Diktat|Regelhinweis|Lernerfolg|B3|Nutzertest")
         print(f"  {'✓' if r.returncode == 0 else '✗'} Kontrolle ohne Mutation: Rückgabecode {r.returncode}")
         if r.returncode != 0:
             print(r.stdout[-1500:])
