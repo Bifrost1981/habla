@@ -6,6 +6,7 @@ import { getRecordings, loadRecordings, RATES, speak, sttSupported } from '../li
 import { offlineReady, saveRecordingsOffline, SPEECH_PRIVACY_NOTE } from '../lib/offline.ts';
 import { RATE_SAMPLE, SHORT_SAMPLE } from '../content/phrases.ts';
 import { VoicePicker } from '../components/VoicePicker.tsx';
+import { buildStudyExport, normalizeCode, studyFileName } from '../lib/study.ts';
 import type { Settings } from '../types.ts';
 
 function Toggle(props: { id: string; label: string; desc?: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
@@ -54,6 +55,23 @@ export function SettingsScreen(props: { onBack: () => void; onReset: () => void 
   const set = (patch: Partial<Settings>) => update((p) => ({ ...p, settings: { ...p.settings, ...patch } }));
   const [confirm, setConfirm] = useState(false);
   const [offline, setOffline] = useState<{ done: number; total: number; ok?: number } | null>(null);
+  const [studyCode, setStudyCode] = useState('');
+  const [studySaved, setStudySaved] = useState<string | null>(null);
+  const code = normalizeCode(studyCode);
+  const exportStudy = () => {
+    if (!code) return;
+    const now = new Date();
+    const blob = new Blob([JSON.stringify(buildStudyExport(progress, code, now), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = studyFileName(code, now);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStudySaved(a.download);
+  };
   const recordings = getRecordings();
   const clipCount = recordings ? new Set(Object.values(recordings.clips)).size : 0;
   const saveOffline = async () => {
@@ -169,6 +187,41 @@ export function SettingsScreen(props: { onBack: () => void; onReset: () => void 
             <strong>Datenschutz bei der Spracherkennung</strong>
             <span className="privacy-note">{SPEECH_PRIVACY_NOTE}</span>
           </span>
+        </div>
+      </section>
+
+      <section className="group" aria-label="Nutzertest">
+        <div className="row row-stack study-export">
+          <span className="row-text">
+            <strong>Nutzertest: Ergebnisse herunterladen</strong>
+            <span>
+              Nur für Testpersonen. Die Datei enthält deinen Teilnahmecode, Vor- und Nachtests, Lernzeit je Tag und erledigte
+              Lektionen – keinen Namen, keine Aufnahmen. Schick sie an die Projektleitung.
+            </span>
+          </span>
+          <div className="study-actions">
+            <label className="study-code">
+              <span>Teilnahmecode</span>
+              <input
+                type="text"
+                inputMode="text"
+                autoComplete="off"
+                maxLength={4}
+                placeholder="z. B. T3"
+                value={studyCode}
+                onChange={(e) => {
+                  setStudyCode(e.target.value);
+                  setStudySaved(null);
+                }}
+                aria-invalid={studyCode.trim() !== '' && !code}
+              />
+            </label>
+            <button type="button" className="btn btn-ghost btn-small" disabled={!code} onClick={exportStudy}>
+              Ergebnisse herunterladen
+            </button>
+          </div>
+          {studyCode.trim() !== '' && !code && <span className="study-hint">Der Code sieht so aus: T und eine Zahl, z. B. T3.</span>}
+          {studySaved && <span className="study-hint">Gespeichert als {studySaved}.</span>}
         </div>
       </section>
 

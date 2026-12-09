@@ -231,6 +231,22 @@
       "note": "Ausdrücklich erbeten am 2026-12-03 („Ja, eintragen“) nach Probe: Push auf main abgelehnt, roter PR #2 blockiert, grüner PR #1 gemergt",
       "date": "2026-12-03T07:26:28+00:00",
       "package_hash": "be8e12bed08adaab69aa42a13969f8ddae76e7b8fdb11e2866e0b6239b2ff985"
+    },
+    {
+      "package": "WP-00",
+      "role": "owner",
+      "by": "Projektverantwortlicher",
+      "note": "Ausdrücklich erbeten am 2026-12-09 („Ja, beide eintragen“) nach grünem Selbsttest; Änderung: test:studie im GitHub-Ablauf",
+      "date": "2026-12-09T16:07:57+00:00",
+      "package_hash": "ab24c51370ff6c97c6e5258db84c6731ac18d3729eb965b2da4b619eb2c0a07e"
+    },
+    {
+      "package": "WP-13",
+      "role": "owner",
+      "by": "Projektverantwortlicher",
+      "note": "Ausdrücklich erbeten am 2026-12-09 („Ja, beide eintragen“, WP-13 nach grünen Tests); Tests gate-selftest, logic, typecheck, build grün",
+      "date": "2026-12-09T16:22:42+00:00",
+      "package_hash": "8cc5a745d5bc013a3a9bd2c38015173ae42084b0a579a8a327532a58857c364e"
     }
   ]
 }

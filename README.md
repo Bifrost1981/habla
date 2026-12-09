@@ -23,6 +23,8 @@ Weitere Befehle:
 | `npm run test:mix` | Übungsmix: in jeder Lektion mindestens die Hälfte Abruf oder Sprechen |
 | `npm run test:feedback` | Fehlerdiagnose und Regelhinweise; mit `-- --list` alle Hinweistexte des Kurses |
 | `npm run test:assessment` | Vor- und Nachtests je Einheit und ihre Auswertung |
+| `npm run test:studie` | Nutzertest: Ausgabe der Ergebnisse, Prüfung beim Einlesen, Auswertung (ausgedachte Daten) |
+| `npm run studie` | Auswertung echter Nutzertest-Ergebnisse aus `testdaten/studie` (siehe „Nutzertest“) |
 | `npm run audio` | Alle Texte mit natürlicher Stimme vertonen (siehe unten) |
 | `npm run test:audio` | Prüft, dass jeder vorlesbare Text eine Aufnahme hat (und keine am Ende Luft holt) |
 | `npm run test:stories` | Hörgeschichten: 95–98 % bekannte Wörter, Glossar, Fragen |
@@ -138,6 +140,14 @@ git push -u origin mein-zweig
 ## Lernerfolg messen
 
 Jede Einheit hat einen Kurztest mit 12 Aufgaben: 4 zum Hören (Satz hören, deutsche Bedeutung wählen), 4 zum Abruf (deutschen Satz als Kacheln auf Spanisch legen) und 4 zum Sprechen (deutschen Satz auf Spanisch sagen). Der **Vortest** steht am Anfang der Einheit, solange noch keine ihrer Lektionen abgeschlossen ist. Der **Nachtest** erscheint nach der letzten Lektion und lässt sich wiederholen. Beide haben dieselben Aufgaben. Während des Tests gibt es keine Lösungen; „Weiß ich nicht“ zählt als falsch. Ohne Mikrofon oder mit „Gerade nicht sprechen“ wird Sprechen nicht gemessen. Die Auswertung (Symbol in der Kopfzeile) zeigt je Einheit und Fertigkeit Vorher, Nachher und die Veränderung in Prozentpunkten sowie den Verlauf aller Tests. Die Tests ändern die Wiederholungsplanung nicht und bleiben auf dem Gerät.
+
+## Nutzertest
+
+Für den Nutzertest mit fünf Lernenden (WP-14) gibt es in den Einstellungen den Abschnitt **„Nutzertest: Ergebnisse herunterladen“**: Teilnahmecode eingeben (T1 bis T99), Datei herunterladen, an die Projektleitung schicken. Die Datei enthält Vor- und Nachtests, Lernzeit je Tag, erledigte Lektionen, Ergebnisse von Geschichten und Rollenspielen und die Zahl der Wiederholungen – keinen Namen, keine Aufnahmen, keine Stimmenkennung. Ablauf, Einwilligung und Interviewleitfaden stehen in `docs/wp14-nutzertest/`. Die Auswertung liest die Dateien aus `testdaten/studie/` (von Git ausgeschlossen):
+
+```bash
+npm run studie -- --pruefen --bericht docs/wp14-nutzertest/ergebnis.md
+```
 
 ## Lizenzen
 

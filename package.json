@@ -17,7 +17,9 @@
     "test:feedback": "node --experimental-strip-types --no-warnings scripts/test-feedback.ts",
     "test:assessment": "node --experimental-strip-types --no-warnings scripts/test-assessment.ts",
     "test:audio": "node --experimental-strip-types --no-warnings scripts/test-audio.ts",
-    "test:stories": "node --experimental-strip-types --no-warnings scripts/test-stories.ts"
+    "test:stories": "node --experimental-strip-types --no-warnings scripts/test-stories.ts",
+    "test:studie": "node --experimental-strip-types --no-warnings scripts/test-studie.ts",
+    "studie": "node --experimental-strip-types --no-warnings scripts/studie-auswertung.ts"
   },
   "dependencies": {
     "@fontsource/bricolage-grotesque": "^5.3.0",

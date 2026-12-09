@@ -1078,3 +1078,52 @@ test('Kann-Beschreibungen je Einheit im Lernpfad; nach der Einheit „Das kannst
   await noHorizontalScroll(page);
   expect(errors).toEqual([]);
 });
+
+test('Nutzertest: Ergebnisse mit Teilnahmecode herunterladen, ohne Stimme und Namen', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 360, height: 780 });
+  const today = new Date().toISOString().slice(0, 10);
+  await seedProgress(page, ['u1-l1'], {
+    settings: { voiceURI: 'Monica-Geheim', rate: 'slow' },
+    activity: { [today]: 420 },
+    assessments: [
+      {
+        unit: 'u1',
+        kind: 'pre',
+        at: new Date().toISOString(),
+        answers: [
+          { skill: 'listen', es: 'Hola.', score: 1 },
+          { skill: 'recall', es: 'Gracias.', score: 0 },
+          { skill: 'speak', es: 'Buenos días.', score: null },
+        ],
+      },
+    ],
+  });
+  await page.getByLabel('Einstellungen').click();
+  const row = page.locator('.study-export');
+  const button = row.getByRole('button', { name: 'Ergebnisse herunterladen' });
+  const input = row.getByLabel('Teilnahmecode');
+  await expect(button).toBeDisabled();
+  await input.fill('Anna');
+  await expect(row).toContainText('T und eine Zahl');
+  await expect(button).toBeDisabled();
+  await input.fill(' t2');
+  await expect(button).toBeEnabled();
+  const [download] = await Promise.all([page.waitForEvent('download'), button.click()]);
+  expect(download.suggestedFilename()).toBe(`habla-nutzertest-T2-${today}.json`);
+  const text = await (await download.createReadStream()).toArray().then((c) => Buffer.concat(c).toString('utf8'));
+  const data = JSON.parse(text);
+  expect(data).toMatchObject({ format: 'habla-nutzertest', version: 1, code: 'T2', dialect: 'es-ES', activity: { [today]: 420 } });
+  expect(data.lessons.map((l: { id: string }) => l.id)).toEqual(['u1-l1']);
+  expect(data.assessments).toHaveLength(1);
+  expect(data.assessments[0].answers).toEqual([
+    { skill: 'listen', es: 'Hola.', score: 1 },
+    { skill: 'recall', es: 'Gracias.', score: 0 },
+    { skill: 'speak', es: 'Buenos días.', score: null },
+  ]);
+  expect(text).not.toContain('Monica-Geheim');
+  expect(text).not.toContain('voiceURI');
+  await expect(row).toContainText(`Gespeichert als habla-nutzertest-T2-${today}.json`);
+  await noHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});

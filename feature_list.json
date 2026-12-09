@@ -121,8 +121,16 @@
     },
     "e2e-mutation": {
       "cmd": "python3 -B scripts/e2e_mutation_check.py",
-      "description": "Kontrolllauf grün, 5 eingebaute Fehler müssen den Browser-Test rot machen",
+      "description": "Kontrolllauf grün; jeder eingebaute Fehler (derzeit 15, Liste in scripts/e2e_mutation_check.py) muss den Browser-Test rot machen",
       "timeout": 1800
+    },
+    "studie": {
+      "cmd": "npm run test:studie",
+      "description": "Nutzertest: Teilnahmecode, Ausgabe nur der vorgesehenen Felder, strenge Prüfung beim Einlesen (15 Gegenproben), Zusammenfassung mit bekannten Zahlen, Abnahmebedingung (9 Gegenproben), Auswertungsskript – nur ausgedachte Daten"
+    },
+    "studie-daten": {
+      "cmd": "npm run -s studie -- --pruefen",
+      "description": "Echte Ergebnisse in testdaten/studie (außerhalb von Git): mindestens 5 Personen mit Einwilligung, je eine Einheit mit Vor- und Nachtest, Lernzeitraum mindestens 14 Tage. Rot, bis der Nutzertest gelaufen ist"
     }
   },
   "packages": [
@@ -164,7 +172,7 @@
       ],
       "passes": true,
       "evidence": [
-        "evidence/WP-00.json#66dc132afaee"
+        "evidence/WP-00.json#ab24c51370ff"
       ],
       "was_accepted": true
     },
@@ -233,7 +241,7 @@
       "approvals_required": [],
       "passes": true,
       "evidence": [
-        "evidence/WP-02.json#1bd8fc3bdb59"
+        "evidence/WP-02.json#f18b6294e09b"
       ],
       "was_accepted": true
     },
@@ -352,7 +360,7 @@
       "approvals_required": [],
       "passes": true,
       "evidence": [
-        "evidence/WP-17.json#351731367b12"
+        "evidence/WP-17.json#0e2485be95b6"
       ],
       "was_accepted": true
     },
@@ -386,7 +394,7 @@
       ],
       "passes": true,
       "evidence": [
-        "evidence/WP-13.json#be8e12bed08a"
+        "evidence/WP-13.json#8cc5a745d5bc"
       ],
       "was_accepted": true
     },
@@ -466,7 +474,7 @@
       "approvals_required": [],
       "passes": true,
       "evidence": [
-        "evidence/WP-04.json#c1c6721103cf"
+        "evidence/WP-04.json#c2a45bcc5189"
       ],
       "scope": {
         "include": [
@@ -511,7 +519,7 @@
       "approvals_required": [],
       "passes": true,
       "evidence": [
-        "evidence/WP-05.json#e8a1f98de9e3"
+        "evidence/WP-05.json#8aef77d26c6d"
       ],
       "was_accepted": true
     },
@@ -620,7 +628,7 @@
       "approvals_required": [],
       "passes": true,
       "evidence": [
-        "evidence/WP-10.json#a5efee0b6ef1"
+        "evidence/WP-10.json#7b119e3a0d0f"
       ],
       "was_accepted": true
     },
@@ -658,7 +666,7 @@
       "approvals_required": [],
       "passes": true,
       "evidence": [
-        "evidence/WP-18.json#c5e6d53a93a0"
+        "evidence/WP-18.json#6201c54c9123"
       ],
       "was_accepted": true
     },
@@ -710,7 +718,7 @@
       "approvals_required": [],
       "passes": true,
       "evidence": [
-        "evidence/WP-19.json#a6205460f734"
+        "evidence/WP-19.json#5fe9a3cfff37"
       ],
       "was_accepted": true
     },
@@ -872,21 +880,29 @@
         "WP-03"
       ],
       "verification_steps": [
-        "Einwilligungen",
-        "Auswertung"
+        "Ausgabe und Auswertung mit ausgedachten Daten und Gegenproben (studie, e2e)",
+        "Einwilligungen (Liste Code → Datum, ohne Namen)",
+        "Ergebnisdateien von mindestens 5 Personen nach 14 Tagen (studie-daten)",
+        "Bericht docs/wp14-nutzertest/ergebnis.md mit Interviews und Konsequenzen"
       ],
       "acceptance_criteria": [
         "Einwilligungen liegen vor",
+        "Mindestens 5 Personen mit Vor- und Nachtest mindestens einer Einheit und mindestens 14 Tagen Lernzeitraum",
         "Bericht mit Ergebnissen und Konsequenzen freigegeben"
       ],
       "required_tests": [
-        "assessment"
+        "assessment",
+        "studie",
+        "e2e",
+        "studie-daten"
       ],
       "approvals_required": [
         "owner"
       ],
       "passes": false,
-      "evidence": []
+      "evidence": [
+        "evidence/WP-14.json#f4ddd7225767"
+      ]
     },
     {
       "id": "WP-12",

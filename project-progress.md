@@ -55,6 +55,7 @@ Konzept: [Habla 1.0 – Weiterentwicklungskonzept](https://claude.ai/artifact/YJ
 
 - Habla 0.3: 8 Einheiten, 32 Lektionen, 239 Vokabeln, 580 Übungen (davon 290 Abruf oder Sprechen; vor WP-05: 415 Übungen).
 - **WP-00 abgenommen** (Paketstand `a62573946152`, nach WP-15 am 2026-11-15 erneut freigegeben; Verlauf im Prüfprotokoll).
+- **WP-14 vorbereitet** (2026-12-09, nicht abgenommen): Ergebnis-Ausgabe in den Einstellungen, Auswertung `npm run studie`, Unterlagen in `docs/wp14-nutzertest/`. Abnahme erst mit echten Ergebnissen von 5 Personen (`studie-daten`).
 - **WP-13 abgenommen** (2026-12-03, `be8e12bed08a`): `main` auf GitHub nur über Pull Request mit grüner „Startprüfung und Tests“ und „gate“; Proben und Umgehungen siehe „Geschützte Integration“.
 - **WP-02 abgenommen** (siehe Prüfprotokoll): Browser-Test im Projekt, 5 Szenarien, Mutationstest 5 von 5 erkannt.
 - **WP-07 begonnen** (2026-11-16): Machbarkeitsbericht und Entscheidung „lokal zuerst messen“. Messwerkzeug fertig auf Zweig `wp07-vorbereitung` (nicht in `main`). Es fehlen Modelldatei und Testaufnahmen vom Projektverantwortlichen.
@@ -196,21 +197,22 @@ Diese Sitzung garantiert keinen späteren Zugriff. Dauerhafte Kopie: `~/Document
 
 ## Übergabe
 
-- Paket: WP-13 Geschützte Integration (Branch-Schutz und Pflicht-CI)
-- Kontrollstatus: ERZWUNGEN auf GitHub. Repository `Bifrost1981/habla` öffentlich, Anfangscommit `f62485b` (ohne Namen). Ruleset `main-schutz` aktiv (eingerichtet vom Projektverantwortlichen, ausgelesen und geprüft). Proben: direkter Push abgelehnt (GH013), roter Pull Request #2 abgelehnt (HTTP 405) und geschlossen, grüner #1 gemergt (`main` = `5f32f20`). Geltungsbereich und Umgehungen: Abschnitt „Geschützte Integration: Geltungsbereich und Umgehungen“.
-- Defekt D-B3 gefunden und behoben: zeitabhängiger Browser-Test B3 (siehe „Bekannte Defekte“); Folgeprüfung WP-02, WP-17, WP-04, WP-05, WP-10, WP-18 abgenommen.
-- Geänderte Dateien: `.github/workflows/pruefung.yml` (neu), `.gitignore` (`.DS_Store`), `evidence/approvals.json` (Freigebender nur als Rolle), `README.md` (Ablauf am geschützten `main`), `tests/e2e/habla.spec.ts` (B3), `scripts/e2e_mutation_check.py` (Gegenprobe B3), `project-progress.md`, Nachweise
-- Testbefehle: `python3 scripts/project_gate.py start`; `python3 -B scripts/e2e_mutation_check.py` (14 von 14); auf GitHub „Prüfung“ und „gate“ bei jedem Pull Request; Proben per `git push` und `PUT /pulls/{n}/merge`
+- Paket: WP-14 Nutzertest mit 5 Lernenden – **Vorbereitung** (Sitzung 2026-12-09). Der Test selbst (5 Personen, 14 Tage, Interviews) steht aus; WP-14 bleibt offen, bis echte Ergebnisse vorliegen.
+- Kontrollstatus: Ausgabe und Auswertung GEPRÜFT mit ausgedachten Daten (`studie`, `e2e`, Mutationstest 15 von 15). Abnahmebedingung mit echten Daten als Test `studie-daten` (`npm run -s studie -- --pruefen`): rot, solange `testdaten/studie` fehlt – gewollt, keine Ergebnisse erfunden.
+- Umgesetzt: Einstellungen → „Nutzertest: Ergebnisse herunterladen“ (Teilnahmecode T1–T99, Datei `habla-nutzertest-T3-JJJJ-MM-TT.json` nur mit vorgesehenen Feldern: keine Namen, Aufnahmen, Stimmenkennung, eigenen Eingaben, kein Wiederholungsplan); `src/lib/study.ts` (Ausgabe, strenge Prüfung beim Einlesen, Zusammenfassung je Person, Abnahmebedingung); `scripts/studie-auswertung.ts` (`npm run studie`, Bericht in Markdown, `--pruefen`, `--bericht`); Unterlagen `docs/wp14-nutzertest/` (Ablaufplan, Einwilligung als Vorlage mit Platzhaltern, Interviewleitfaden).
+- Kriterien geändert (WP-14): Tests `studie` und `studie-daten` ergänzt, `e2e` ergänzt; Abnahmekriterium „Mindestens 5 Personen mit Vor- und Nachtest mindestens einer Einheit und mindestens 14 Tagen Lernzeitraum“ ergänzt. Begründung: „Einwilligungen“ und „Auswertung“ waren nicht prüfbar; jetzt prüft ein Test die Vollständigkeit der echten Daten, und die Ausgabe ist gegen zu viele Daten abgesichert. Beschreibung von `e2e-mutation` aktualisiert (15 statt 5 Fehler; die Zahl war veraltet).
+- Geänderte Dateien: `src/lib/study.ts` (neu), `src/screens/SettingsScreen.tsx`, `src/styles.css`, `scripts/studie-auswertung.ts` (neu), `scripts/test-studie.ts` (neu), `scripts/e2e_mutation_check.py` (Gegenprobe Nutzertest; Kontrolllauf schließt B3 und Nutzertest ein), `tests/e2e/habla.spec.ts` (Nutzertest-Download), `package.json` (`test:studie`, `studie`), `.github/workflows/pruefung.yml` (`npm run test:studie`), `feature_list.json` (Tests, WP-14-Kriterien), `README.md`, `docs/wp14-nutzertest/*` (neu), `project-progress.md`
+- Testbefehle: `npm run test:studie` (OK); `npm run -s studie -- --pruefen` (1: Ordner fehlt – erwartet); `npm test`; `npx tsc --noEmit`; `npm run build`; `npm run e2e` (19 grün); Auslieferungstest (4 grün); `python3 -B scripts/e2e_mutation_check.py` (15 von 15)
 - Ergebnisse und geprüfter Zustand: siehe „Prüfprotokoll“ und `evidence/`
-- Letzter Commit: siehe `git log --oneline -1` (Abschluss über Pull Request „WP-13 abgenommen“)
-- Fehlende Freigaben: WP-07 „owner“ (erst nach der Messung)
-- Blocker: WP-07 wartet auf `model_quantized.onnx` und 28 Testaufnahmen in `testdaten/`. WP-14 braucht echte Lernende. WP-12 hängt an WP-14
-- Maßgebliche Kopie: GitHub `Bifrost1981/habla`, Zweig `main` (nur über Pull Requests). Mac-Ordner `~/Documents/_Projekte/2_Habla` folgt GitHub (`git pull` auf `main`; frühere Geschichte im Zweig `archiv/vor-github`, dazu `wp07-vorbereitung`). Vor jeder Arbeit `git log -1` prüfen. Auf dem Mac einmal `npm install` (Pakete @fontsource aus WP-19).
-- Arbeitsweise ab jetzt: Jede Sitzung arbeitet in einem eigenen Zweig, schließt mit `finish` und Startprüfung ab und bringt das Ergebnis per Pull Request nach `main`; gemergt wird erst, wenn beide Prüfungen grün sind.
-- Aufnahmen: außerhalb von Git in `audio/es-ES` (Mac; Kopie `testdaten/audio-es-ES.tgz`, 1196 Dateien für 1197 Texte), nicht auf GitHub.
-- Offen: G2 lokal (auf GitHub durch die CI entschärft). Umgehung über geänderte Workflow-Dateien im Pull Request (siehe Abschnitt). Lizenz für Habla selbst nicht festgelegt. WP-02, WP-05 und WP-10 ohne eigenen Paketbereich.
-- Folgeprüfung: nach `finish` WP-13 (abgenommen 2026-12-03, `be8e12bed08a`) `start` in Ordnung, kein Paket unter „Neu prüfen“.
-- Nächster Schritt: Nächstes Paket wählen. Offen sind WP-07 (wartet auf Modell und Testaufnahmen), WP-14 (echte Lernende) und WP-12 (nach WP-14).
+- Letzter Commit: siehe `git log --oneline -1` (Zweig `wp14-vorbereitung`, Abschluss per Pull Request)
+- Fehlende Freigaben: WP-14 „owner“ (erst nach dem Nutzertest); WP-07 „owner“ (erst nach der Messung)
+- Offene Entscheidungen: Bereitstellung der App für die Testpersonen (z. B. GitHub Pages; Deployment nur nach ausdrücklicher Freigabe); Platzhalter der Einwilligung (Kontakt, Löschfrist, Dankeschön); Lizenz für Habla.
+- Blocker: WP-14 braucht 5 echte Lernende und die Bereitstellung. WP-07 wartet auf `model_quantized.onnx` und 28 Testaufnahmen in `testdaten/`. WP-12 hängt an WP-14.
+- Maßgebliche Kopie: GitHub `Bifrost1981/habla`, Zweig `main` (nur über Pull Requests). Mac-Ordner `~/Documents/_Projekte/2_Habla` folgt GitHub (`git pull` auf `main`). Hinweis: `npm install` mit npm 10.9.9 auf dem Mac ergänzt `"peer": true` in `package-lock.json` (nur Kennzeichen); vor der Arbeit `git status` prüfen und die Datei nicht mitcommitten.
+- Aufnahmen: außerhalb von Git in `audio/es-ES` (Mac; Kopie `testdaten/audio-es-ES.tgz`), nicht auf GitHub.
+- Offen: G2 lokal (auf GitHub durch die CI entschärft). Umgehung über geänderte Workflow-Dateien im Pull Request. WP-02, WP-05 und WP-10 ohne eigenen Paketbereich.
+- Folgeprüfung: WP-00 (Freigabe erbeten), WP-02, WP-13 (Freigabe erbeten), WP-17, WP-04, WP-05, WP-10, WP-18, WP-19 – alle abgenommen am 2026-12-09, `start` in Ordnung. `finish` WP-14: rot nur wegen `studie-daten` (erwartet).
+- Nächster Schritt: Bereitstellung der App entscheiden, Testpersonen gewinnen, Einwilligung ausfüllen; dann Nutzertest nach `docs/wp14-nutzertest/ablauf.md`. Danach Auswertung und Abnahme von WP-14.
 
 ## Prüfprotokoll
 
@@ -441,6 +443,15 @@ WP-00 aktuell: Paketstand `a62573946152` (Paketbereich Prüfinfrastruktur; gebun
 | 2026-12-03 | Ruleset erneut ausgelesen, `main` unverändert `5f32f20` | – | aktiv, Umgehungsliste leer; dann `approve` WP-13 owner (erbeten: „Ja, eintragen“) |
 | 2026-12-03 | `finish` WP-13; `approve` WP-13 owner; `finish` WP-13 | 2; 0; 0 | Abgenommen, Nachweis `be8e12bed08a` (gate-selftest, logic, typecheck, build) |
 | 2026-12-03 | `python3 scripts/project_gate.py start` | 0 | in Ordnung, keine Neuprüfung |
+| 2026-12-09 | `npm run test:studie` | 0 | Teilnahmecode, Ausgabe nur vorgesehener Felder, 15 Gegenproben beim Einlesen, Zusammenfassung mit bekannten Zahlen, 9 Gegenproben zur Abnahmebedingung, Auswertungsskript |
+| 2026-12-09 | `npm test`; `npx tsc --noEmit`; `npm run build`; `npm run e2e`; Auslieferungstest | 0 | 19 Browser-Tests grün (neu: Nutzertest-Download), Auslieferung 4 grün |
+| 2026-12-09 | `python3 -B scripts/e2e_mutation_check.py` | 0 | 15 von 15 erkannt (neu: Ausgabe mit allen Einstellungen); Kontrolllauf jetzt mit B3 und Nutzertest |
+| 2026-12-09 | `finish` WP-00, `approve` WP-00 owner (erbeten: „Ja, beide eintragen“), `finish` WP-00 | 2; 0; 0 | Abgenommen `ab24c51370ff` (Änderung: `test:studie` im GitHub-Ablauf) |
+| 2026-12-09 | `finish` WP-02 | 0 | Abgenommen |
+| 2026-12-09 | `finish` WP-13, `approve` WP-13 owner (erbeten: nach grünen Tests), `finish` WP-13 | 2; 0; 0 | Abgenommen `8cc5a745d5bc` |
+| 2026-12-09 | `finish` WP-17, WP-04, WP-05, WP-10, WP-18, WP-19 | 0 × 6 | WP-17 `0e2485be95b6`, WP-04 `c2a45bcc5189`, WP-05 `8aef77d26c6d`, WP-10 `7b119e3a0d0f`, WP-18 `6201c54c9123`, WP-19 `5fe9a3cfff37` |
+| 2026-12-09 | `finish` WP-14 | 1 | assessment, studie, e2e grün; `studie-daten` rot (keine echten Ergebnisse – erwartet); nicht abgenommen |
+| 2026-12-09 | `python3 scripts/project_gate.py start` | 0 | in Ordnung |
 | 2026-11-19 | `bash scripts/vertonen.sh` auf dem Mac (Projektverantwortlicher) | 0 | 880 Rohaufnahmen, 56 MB, 19,3 min Sprache |
 | 2026-11-19 | Prüfung der Rohaufnahmen (Sprechpegel und Sprache je Silbe, bezogen auf die lauteste Stelle) | – | 870 in Ordnung, alle Sätze und Zweiwort-Texte; Einzelwörter im Mittel ~4 dB leiser als Sätze; 10 Einzelwörter auffällig: stumm „a.“, „Y.“; sehr leise (Spitze < −30 dBFS) „pequeño.“, „Como.“, „Escucho.“, „mucho.“, „Me.“, „qué.“, „día.“, „no.“ |
 | 2026-11-19 | Selbstprüfung von `pocket_render.py` gegen die echten Rohaufnahmen | – | genau dieselben 10 fallen durch |
