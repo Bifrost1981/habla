@@ -63,8 +63,10 @@ jobs:
           node --experimental-strip-types --no-warnings scripts/test-frequency.ts
           node --experimental-strip-types --no-warnings scripts/test-links.ts
 
-      - name: Vertonung (nur Textliste; die Aufnahmen liegen nicht im Repository)
-        run: npm run test:audio -- --texts-only
+      - name: Vertonung (jeder vorlesbare Text hat eine Aufnahme, keine holt am Ende Luft)
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          npm run test:audio
 
       - name: Browser-Tests
         run: npm run e2e

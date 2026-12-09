@@ -73,9 +73,9 @@ export function VoicePicker() {
             onClick={() => choose({ voiceSource: 'auto', voiceURI: s.voiceURI }, VOICE_SAMPLE)}
           >
             <span className="voice-name">
-              <strong>{rec.voiceLabel} · natürliche Stimme</strong>
+              <strong>{rec.voiceLabel} · Computerstimme</strong>
               <span>
-                Vorab vertont, auch offline · <span className="q q-hi">am natürlichsten</span>
+                Künstlich erzeugt (Pocket TTS von Kyutai), vorab vertont, auch offline · <span className="q q-hi">am natürlichsten</span>
               </span>
             </span>
             <IconSpeaker width={20} height={20} />

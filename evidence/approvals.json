@@ -247,6 +247,30 @@
       "note": "Ausdrücklich erbeten am 2026-12-09 („Ja, beide eintragen“, WP-13 nach grünen Tests); Tests gate-selftest, logic, typecheck, build grün",
       "date": "2026-12-09T16:22:42+00:00",
       "package_hash": "8cc5a745d5bc013a3a9bd2c38015173ae42084b0a579a8a327532a58857c364e"
+    },
+    {
+      "package": "WP-00",
+      "role": "owner",
+      "by": "Projektverantwortlicher",
+      "note": "Ausdrücklich erbeten am 2026-12-09 („Ja, alle drei“) nach grünen Tests; Änderung: Bereitstellung auf GitHub Pages, Aufnahmen in Git, Lola als Computerstimme",
+      "date": "2026-12-09T19:08:35+00:00",
+      "package_hash": "e2244e80ee57bf331df8a23a9db96fc4d83e6bcadc0204487f7e38131575fb72"
+    },
+    {
+      "package": "WP-13",
+      "role": "owner",
+      "by": "Projektverantwortlicher",
+      "note": "Ausdrücklich erbeten am 2026-12-09 („Ja, alle drei“) nach grünen Tests; Änderung: Bereitstellung auf GitHub Pages, Aufnahmen in Git, Lola als Computerstimme",
+      "date": "2026-12-09T19:23:09+00:00",
+      "package_hash": "985cbce758748ee8b13bbedabe063c2a0f1a40af545dc8ba5ef1d119b6ba1341"
+    },
+    {
+      "package": "WP-03",
+      "role": "owner",
+      "by": "Projektverantwortlicher",
+      "note": "Ausdrücklich erbeten am 2026-12-09 („Ja, alle drei“) nach grünen Tests; Änderung: Bereitstellung auf GitHub Pages, Aufnahmen in Git, Lola als Computerstimme",
+      "date": "2026-12-09T19:27:42+00:00",
+      "package_hash": "7f34ee3621204c5a4fa40031c629962604b82343768a2443cabd3c53122f41d9"
     }
   ]
 }

@@ -1,3 +1,7 @@
-# Vertonte Aufnahmen (scripts/make-audio.ts): groß und erzeugt, nicht in Git.
-*
-!.gitignore
+# Vertonte Aufnahmen (scripts/make-audio.ts). Seit 2026-12-09 in Git, damit die Bereitstellung auf
+# GitHub Pages sie mitliefert (WP-14, Freigabe des Projektverantwortlichen). Lizenz: siehe
+# public/THIRD-PARTY-LICENSES.txt (Pocket TTS von Kyutai, Gewichte CC BY 4.0; Stimme aus Mozilla Common Voice, CC0).
+# Zwischenstände der Vertonung bleiben außerhalb von Git.
+*.wav
+roh/
+work/

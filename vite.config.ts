@@ -12,7 +12,7 @@ const AUDIO_DIR = resolve(__dirname, 'audio');
 const TYPES: Record<string, string> = { '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.json': 'application/json' };
 
 /**
- * Vertonte Aufnahmen liegen in audio/<dialekt>/ (außerhalb von Git und Prüfbereich, siehe scripts/make-audio.ts).
+ * Vertonte Aufnahmen liegen in audio/<dialekt>/ (in Git, außerhalb des Prüfbereichs, siehe scripts/make-audio.ts).
  * Entwicklung: unter /audio/ ausliefern, mit Range-Anfragen (Safari spielt Audio nur damit ab).
  * Build: nach <outDir>/audio/ kopieren, wie es bisher public/audio tat.
  */

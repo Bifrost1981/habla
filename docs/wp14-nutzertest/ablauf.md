@@ -18,7 +18,7 @@ Ersatz: Eine sechste Person einplanen. Fällt jemand aus, reicht es, wenn fünf 
 
 ## Vorbereitung (Projektleitung)
 
-1. App bereitstellen, damit alle sie unter derselben Adresse öffnen können. **Offen:** Die Bereitstellung (zum Beispiel GitHub Pages) braucht eine ausdrückliche Freigabe.
+1. App bereitstellen, damit alle sie unter derselben Adresse öffnen können: **https://bifrost1981.github.io/habla/** (GitHub Pages, freigegeben am 2026-12-09, mit Lolas Aufnahmen). Auf dem Handy über „Zum Home-Bildschirm“ wie eine App ablegen.
 2. Teilnahmecodes vergeben: T1, T2, … in der Reihenfolge der Zusage. Die Zuordnung Code → Name steht nur in einer Liste der Projektleitung außerhalb des Repositorys (Papier oder eigene Datei), nie in Git.
 3. Einwilligungserklärung (`einwilligung.md`) ausdrucken oder als PDF schicken, Platzhalter in eckigen Klammern ausfüllen.
 4. Ordner `testdaten/studie/` anlegen (von Git ausgeschlossen) und darin `einwilligungen.json` führen: `{ "T1": "2027-01-04", … }` – Code und Datum der Unterschrift, kein Name.
