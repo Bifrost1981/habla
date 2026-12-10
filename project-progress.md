@@ -207,7 +207,7 @@ Diese Sitzung garantiert keinen späteren Zugriff. Dauerhafte Kopie: `~/Document
 - Ergebnisse und geprüfter Zustand: siehe „Prüfprotokoll“ und `evidence/`
 - Letzter Commit: siehe `git log --oneline -1` (Zweig `wp14-vorbereitung`, Abschluss per Pull Request)
 - Fehlende Freigaben: WP-14 „owner“ (erst nach dem Nutzertest); WP-07 „owner“ (erst nach der Messung)
-- Bereitstellung: freigegeben am 2026-12-09; `bereitstellung.yml`, Aufnahmen in Git, Lola als Computerstimme gekennzeichnet. Einmalig nötig: Pages-Quelle „GitHub Actions“ in den Repository-Einstellungen (Projektverantwortlicher).
+- Bereitstellung: freigegeben am 2026-12-09, **live seit 2026-12-10 unter https://bifrost1981.github.io/habla/** (geprüft: lädt, Aufnahmen und Service Worker in Ordnung). Jeder Merge auf `main` veröffentlicht neu.
 - Offene Entscheidungen: Platzhalter der Einwilligung (Kontakt, Löschfrist, Dankeschön); Lizenz für Habla.
 - Blocker: WP-14 braucht 5 echte Lernende. WP-07 wartet auf `model_quantized.onnx` und 28 Testaufnahmen in `testdaten/`. WP-12 hängt an WP-14.
 - Maßgebliche Kopie: GitHub `Bifrost1981/habla`, Zweig `main` (nur über Pull Requests). Mac-Ordner `~/Documents/_Projekte/2_Habla` folgt GitHub (`git pull` auf `main`). Hinweis: `npm install` mit npm 10.9.9 auf dem Mac ergänzt `"peer": true` in `package-lock.json` (nur Kennzeichen); vor der Arbeit `git status` prüfen und die Datei nicht mitcommitten.
@@ -215,7 +215,7 @@ Diese Sitzung garantiert keinen späteren Zugriff. Dauerhafte Kopie: `~/Document
 - Offen: G2 lokal (auf GitHub durch die CI entschärft). Umgehung über geänderte Workflow-Dateien im Pull Request. WP-02, WP-05 und WP-10 ohne eigenen Paketbereich.
 - Folgeprüfung Teil 1: WP-00, WP-02, WP-13, WP-17, WP-04, WP-05, WP-10, WP-18, WP-19 – abgenommen am 2026-12-09. `finish` WP-14: rot nur wegen `studie-daten` (erwartet).
 - Folgeprüfung Teil 2 (Bereitstellung): WP-00, WP-02, WP-13, WP-03 (Freigaben erbeten: „Ja, alle drei“), WP-05, WP-10, WP-19 – abgenommen am 2026-12-09, `start` in Ordnung.
-- Nächster Schritt: Pages-Quelle einstellen, Seite prüfen, Testpersonen gewinnen, Einwilligung ausfüllen; dann Nutzertest nach `docs/wp14-nutzertest/ablauf.md`. Danach Auswertung und Abnahme von WP-14.
+- Nächster Schritt: Testpersonen gewinnen, Einwilligung ausfüllen; dann Nutzertest nach `docs/wp14-nutzertest/ablauf.md`. Danach Auswertung und Abnahme von WP-14.
 
 ## Prüfprotokoll
 
@@ -460,6 +460,9 @@ WP-00 aktuell: Paketstand `a62573946152` (Paketbereich Prüfinfrastruktur; gebun
 | 2026-12-09 | `npm run test:audio` (vollständig, mit ffmpeg); `npm run build` | 0 | 1197 Texte vertont; Build enthält 1196 MP3 (13 MB) |
 | 2026-12-09 | `approve` WP-00, `finish` WP-00; `finish` WP-02; `finish`/`approve`/`finish` WP-13 und WP-03 (erbeten: „Ja, alle drei“, nach grünen Tests); `finish` WP-05, WP-10, WP-19 | 0 (WP-13, WP-03 zuerst 2) | WP-00 `e2244e80ee57`, WP-02 `843f919b01b9`, WP-13 `985cbce75874`, WP-03 `7f34ee362120`, WP-05 `43970d5b0e82`, WP-10 und WP-19 abgenommen |
 | 2026-12-09 | `python3 scripts/project_gate.py start` | 0 | in Ordnung (nach Bereitstellungs-Änderungen) |
+| 2026-12-09 | GitHub: Merge #5 (`0d9bcd6`); „Prüfung“ und „gate“ grün (Runs 48394084220, 48394084269); „Bereitstellung“ (Run 48394084129) | – | Build grün, `configure-pages` rot: Pages noch nicht eingeschaltet |
+| 2026-12-10 | Pages-Quelle „GitHub Actions“ eingestellt (Projektverantwortlicher); „Bereitstellung“ erneut gestartet (Run 48394084129, Versuch 2) | – | Build und Veröffentlichen grün |
+| 2026-12-10 | https://bifrost1981.github.io/habla/ im eingebauten Browser (Mac) geprüft, ohne Lernstand anzulegen | – | Startseite „¡Hola!“, Service Worker mit Gültigkeitsbereich `/habla/`, Aufnahmeverzeichnis 1196 Einträge, erste und letzte Aufnahme 200 (`audio/mp3`), beide Schriften geladen, keine Konsolen- oder Seitenfehler |
 | 2026-11-19 | `bash scripts/vertonen.sh` auf dem Mac (Projektverantwortlicher) | 0 | 880 Rohaufnahmen, 56 MB, 19,3 min Sprache |
 | 2026-11-19 | Prüfung der Rohaufnahmen (Sprechpegel und Sprache je Silbe, bezogen auf die lauteste Stelle) | – | 870 in Ordnung, alle Sätze und Zweiwort-Texte; Einzelwörter im Mittel ~4 dB leiser als Sätze; 10 Einzelwörter auffällig: stumm „a.“, „Y.“; sehr leise (Spitze < −30 dBFS) „pequeño.“, „Como.“, „Escucho.“, „mucho.“, „Me.“, „qué.“, „día.“, „no.“ |
 | 2026-11-19 | Selbstprüfung von `pocket_render.py` gegen die echten Rohaufnahmen | – | genau dieselben 10 fallen durch |
